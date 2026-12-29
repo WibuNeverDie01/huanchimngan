@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ôn tập Tin học 10 — Cuối kỳ I</title>
+<style>
+  :root{
+    --bg:#f6f7f9;
+    --surface:#ffffff;
+    --surface-2:#f9fafb;
+    --border:#e5e7eb;
+    --border-strong:#d1d5db;
+    --text:#111827;
+    --text-muted:#4b5563;
+    --text-soft:#6b7280;
+    --primary:#2563eb;
+    --primary-hover:#1d4ed8;
+    --primary-soft:#eff6ff;
+    --success:#059669;
+    --success-soft:#ecfdf5;
+    --success-border:#a7f3d0;
+    --danger:#dc2626;
+    --danger-soft:#fef2f2;
+    --danger-border:#fecaca;
+    --warn:#d97706;
+    --warn-soft:#fffbeb;
+    --warn-border:#fde68a;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.04);
+    --shadow:0 4px 16px rgba(15,23,42,.06);
+    --radius:14px;
+    --font:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono:"Cascadia Code", Consolas, "Courier New", monospace;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:var(--font);background:var(--bg);color:var(--text);
+    line-height:1.58;min-height:100vh;-webkit-font-smoothing:antialiased;
+  }
+  .hidden{display:none !important}
+  .container{max-width:1100px;margin:0 auto;padding:0 18px}
+  button,input,select{font-family:inherit}
+
+  /* ====== BUTTONS ====== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 16px;border-radius:10px;border:1px solid transparent;
+    font-weight:600;font-size:.92rem;cursor:pointer;transition:.14s ease;white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover:not(:disabled){background:var(--primary-hover)}
+  .btn-success{background:var(--success);color:#fff}
+  .btn-success:hover:not(:disabled){filter:brightness(.93)}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-danger:hover:not(:disabled){filter:brightness(.93)}
+  .btn-outline{background:#fff;border-color:var(--border-strong);color:var(--text)}
+  .btn-outline:hover:not(:disabled){border-color:var(--text-soft);background:var(--surface-2)}
+  .btn-ghost{background:transparent;color:var(--text-muted);padding:8px 10px}
+  .btn-ghost:hover:not(:disabled){background:#e5e7eb;color:var(--text)}
+  .btn-sm{padding:6px 12px;font-size:.84rem;border-radius:8px}
+  .btn-xs{padding:4px 9px;font-size:.78rem;border-radius:7px}
+  .btn-block{width:100%;padding:12px 16px;font-size:.98rem}
+
+  /* ====== MINIMAL HOME VIEW ====== */
+  .home-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px}
+  .home-card{
+    width:100%;max-width:440px;background:var(--surface);border:1px solid var(--border);
+    border-radius:18px;padding:32px 28px 24px;box-shadow:var(--shadow);
+  }
+  .home-brand{text-align:center;margin-bottom:22px}
+  .home-brand .tag{
+    display:inline-block;font-size:.75rem;font-weight:600;color:var(--primary);
+    background:var(--primary-soft);padding:3px 10px;border-radius:999px;margin-bottom:8px;
+  }
+  .home-brand h1{margin:0 0 5px;font-size:1.5rem;letter-spacing:-.02em;font-weight:750}
+  .home-brand p{margin:0;color:var(--text-soft);font-size:.86rem}
+
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:.82rem;font-weight:600;color:var(--text-muted);margin-bottom:5px}
+  .field input{
+    width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border-strong);
+    background:#fff;font-size:.95rem;color:var(--text);outline:none;transition:.14s;
+  }
+  .field input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.13)}
+
+  .seg-group{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    background:var(--surface-2);border:1px solid var(--border);padding:4px;border-radius:10px;
+  }
+  .seg-btn{
+    padding:8px 8px;border-radius:7px;border:none;background:transparent;
+    font-size:.82rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:.14s;text-align:center;
+  }
+  .seg-btn.active{background:#fff;color:var(--primary);box-shadow:0 1px 3px rgba(15,23,42,.08)}
+
+  .home-divider{height:1px;background:var(--border);margin:18px 0 12px}
+  .home-links{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.82rem;color:var(--text-soft)}
+  .link-btn{background:none;border:none;color:var(--primary);font-weight:600;font-size:.84rem;cursor:pointer;padding:4px 0}
+  .link-btn:hover{text-decoration:underline}
+  .home-foot{margin-top:14px;font-size:.77rem;color:var(--text-soft);text-align:center}
+
+  /* ====== TOPBAR ====== */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;flex-wrap:wrap}
+  .topbar-title strong{display:block;font-size:.96rem;color:var(--text)}
+  .topbar-title span{font-size:.77rem;color:var(--text-soft)}
+  .topbar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+
+  .timer-box{
+    padding:5px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border-strong);
+    font-family:var(--mono);font-weight:700;font-size:.9rem;color:var(--text);
+  }
+  .timer-box.warn{background:var(--warn-soft);border-color:var(--warn-border);color:#b45309}
+  .timer-box.danger{background:var(--danger-soft);border-color:var(--danger-border);color:var(--danger);animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+  .live-chip{
+    font-size:.82rem;font-weight:600;color:var(--text-muted);
+    background:var(--surface-2);border:1px solid var(--border);padding:5px 10px;border-radius:8px;
+  }
+
+  /* ====== PANEL & HISTORY ====== */
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
+  .panel h3{margin:0 0 14px;font-size:.96rem;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .hist-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 16px}
+  .hist-kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+  .hist-kpi .lbl{font-size:.77rem;color:var(--text-soft);font-weight:600}
+  .hist-kpi .val{font-size:1.4rem;font-weight:800;color:var(--text);margin-top:3px}
+  .hist-kpi .sub{font-size:.74rem;color:var(--text-soft);margin-top:2px}
+  .hist-charts{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-bottom:16px}
+  .progress-chart{height:165px;display:flex;align-items:flex-end;gap:10px;padding:12px 6px 4px;border-bottom:1px solid var(--border);overflow-x:auto}
+  .pbar-col{flex:1 0 34px;max-width:56px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+  .pbar-val{font-size:.7rem;font-weight:700;color:var(--text-muted)}
+  .pbar-stick{width:100%;border-radius:6px 6px 2px 2px;min-height:6px;cursor:pointer;transition:.15s}
+  .pbar-stick:hover{opacity:.82}
+  .pbar-lbl{font-size:.68rem;color:var(--text-soft);white-space:nowrap}
+  .bar-row{margin-bottom:11px}
+  .bar-head{display:flex;justify-content:space-between;font-size:.83rem;margin-bottom:4px;font-weight:500;gap:8px}
+  .bar-track{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px}
+  .hist-toolbar{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-bottom:14px}
+  .hist-toolbar input,.hist-toolbar select{padding:9px 12px;border-radius:9px;border:1px solid var(--border-strong);background:#fff;font-size:.88rem;outline:none;width:100%}
+  .hist-toolbar input:focus,.hist-toolbar select:focus{border-color:var(--primary)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+  table.hist-table{width:100%;border-collapse:collapse;font-size:.86rem;background:#fff}
+  table.hist-table th{background:var(--surface-2);color:var(--text-soft);font-weight:600;text-align:left;padding:10px 11px;border-bottom:1px solid var(--border);font-size:.76rem;white-space:nowrap}
+  table.hist-table td{padding:11px;border-bottom:1px solid var(--border);vertical-align:middle}
+  table.hist-table tr:last-child td{border-bottom:none}
+  table.hist-table tbody tr:hover{background:var(--surface-2)}
+  .td-actions{display:flex;gap:5px;justify-content:flex-end}
+  .hist-mobile-cards{display:none;flex-direction:column;gap:10px}
+  .hm-card{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:13px}
+  .hm-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+  .hm-stats{display:flex;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--text-muted);margin-bottom:10px}
+  .hm-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .score-pill{font-weight:700;font-size:.83rem;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .score-pill.hi{background:var(--success-soft);color:var(--success)}
+  .score-pill.md{background:var(--primary-soft);color:var(--primary)}
+  .score-pill.lw{background:var(--warn-soft);color:var(--warn)}
+  .score-pill.bad{background:var(--danger-soft);color:var(--danger)}
+  .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:600;background:#f3f4f6;color:var(--text-muted)}
+  .badge-outline{background:#e0e7ff;color:#3730a3}
+  .empty-state{color:var(--text-soft);font-size:.9rem;padding:28px 18px;text-align:center;background:var(--surface-2);border-radius:10px;border:1px dashed var(--border-strong)}
+
+  /* ====== EXAM LAYOUT ====== */
+  .exam-layout{display:grid;grid-template-columns:1fr 262px;gap:20px;padding:20px 0 60px;align-items:start}
+  .section-head{margin:16px 0 12px;padding:10px 14px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:10px}
+  .section-head.p2{border-left-color:var(--success)}
+  .section-head h2{margin:0;font-size:.99rem}
+  .section-head p{margin:2px 0 0;font-size:.81rem;color:var(--text-soft)}
+  .q-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:17px 19px;margin-bottom:13px;box-shadow:var(--shadow-sm);scroll-margin-top:80px}
+  .q-card.highlight-jump{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .q-card.is-correct{border-color:var(--success-border)}
+  .q-card.is-wrong{border-color:var(--danger-border)}
+  .q-card.is-partial{border-color:var(--warn-border)}
+  .q-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .q-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .q-num{font-weight:700;font-size:.93rem;color:var(--primary)}
+  .flag-btn{padding:4px 9px;border-radius:7px;border:1px solid var(--border);background:#fff;color:var(--text-soft);font-size:.76rem;font-weight:600;cursor:pointer}
+  .flag-btn.flagged{background:var(--warn-soft);border-color:var(--warn-border);color:#b45309}
+  .q-stem{font-size:.96rem;font-weight:500;margin:0 0 12px;color:var(--text)}
+  .code-block{background:#111827;color:#f3f4f6;font-family:var(--mono);font-size:.86rem;padding:12px 14px;border-radius:9px;margin:8px 0 12px;overflow-x:auto;line-height:1.55;white-space:pre}
+  .code-block .kw{color:#93c5fd;font-weight:600}
+  .code-block .str{color:#86efac}
+  .code-block .num{color:#fca5a5}
+  .code-block .fn{color:#fde68a}
+  .code-block .cmt{color:#9ca3af;font-style:italic}
+  .options-list{display:flex;flex-direction:column;gap:8px}
+  .opt-item{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;padding:10px 13px;border-radius:10px;border:1px solid var(--border-strong);background:#fff;cursor:pointer;transition:.12s ease;font-size:.93rem;color:var(--text)}
+  .opt-item:hover:not(:disabled){background:var(--surface-2);border-color:#93c5fd}
+  .opt-letter{flex:0 0 25px;height:25px;border-radius:7px;background:#f3f4f6;color:var(--text-muted);font-weight:700;font-size:.81rem;display:grid;place-items:center}
+  .opt-text{padding-top:1px;flex:1}
+  .opt-item.selected{border-color:var(--primary);background:var(--primary-soft)}
+  .opt-item.selected .opt-letter{background:var(--primary);color:#fff}
+  .opt-item.correct-answer{border-color:var(--success);background:var(--success-soft)}
+  .opt-item.correct-answer .opt-letter{background:var(--success);color:#fff}
+  .opt-item.wrong-answer{border-color:var(--danger);background:var(--danger-soft)}
+  .opt-item.wrong-answer .opt-letter{background:var(--danger);color:#fff}
+  .opt-item:disabled{cursor:default}
+
+  .tf-list{display:flex;flex-direction:column;gap:8px}
+  .tf-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2)}
+  .tf-row.row-correct{background:var(--success-soft);border-color:var(--success-border)}
+  .tf-row.row-wrong{background:var(--danger-soft);border-color:var(--danger-border)}
+  .tf-stmt{font-size:.92rem}
+  .tf-btns{display:flex;gap:5px}
+  .tf-btn{padding:6px 12px;border-radius:7px;border:1px solid var(--border-strong);background:#fff;font-size:.81rem;font-weight:600;cursor:pointer;min-width:58px;color:var(--text-muted)}
+  .tf-btn.active-t{background:var(--success);color:#fff;border-color:var(--success)}
+  .tf-btn.active-f{background:var(--danger);color:#fff;border-color:var(--danger)}
+  .tf-btn:disabled{cursor:default;opacity:.92}
+  .tf-explain{grid-column:1/-1;font-size:.83rem;color:var(--text-muted);padding-top:7px;border-top:1px dashed var(--border-strong)}
+  .tf-verdict{font-weight:700;margin-right:5px}
+  .tf-verdict.ok{color:var(--success)}
+  .tf-verdict.no{color:var(--danger)}
+  .explain-box{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-size:.87rem}
+  .explain-box.ok{background:var(--success-soft);border-color:var(--success-border)}
+  .explain-box.no{background:var(--danger-soft);border-color:var(--danger-border)}
+  .explain-box .exp-title{font-weight:700;margin-bottom:3px}
+  .review-tip{margin-top:8px;padding:8px 11px;border-radius:8px;background:var(--warn-soft);border:1px solid var(--warn-border);color:#92400e;font-size:.82rem}
+  .score-tag{font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px}
+  .score-tag.full{background:var(--success-soft);color:var(--success)}
+  .score-tag.part{background:var(--warn-soft);color:var(--warn)}
+  .score-tag.zero{background:var(--danger-soft);color:var(--danger)}
+
+  /* ====== NAVIGATOR ====== */
+  .nav-sidebar{position:sticky;top:74px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow-sm);max-height:calc(100vh - 94px);overflow-y:auto}
+  .nav-group-label{font-size:.73rem;font-weight:700;color:var(--text-soft);margin:10px 0 7px;text-transform:uppercase;letter-spacing:.04em}
+  .nav-group-label:first-child{margin-top:0}
+  .nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .nav-btn{position:relative;height:32px;border-radius:7px;border:1px solid var(--border-strong);background:#fff;font-weight:600;font-size:.78rem;color:var(--text-muted);cursor:pointer;padding:0}
+  .nav-btn.answered{background:var(--primary);border-color:var(--primary);color:#fff}
+  .nav-btn.partial{background:var(--primary-soft);border-color:#93c5fd;color:var(--primary)}
+  .nav-btn.rev-ok{background:var(--success);border-color:var(--success);color:#fff}
+  .nav-btn.rev-no{background:var(--danger);border-color:var(--danger);color:#fff}
+  .nav-btn.rev-partial{background:var(--warn);border-color:var(--warn);color:#fff}
+  .nav-btn.flagged::after{content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--warn);border:2px solid #fff}
+  .mobile-nav-fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;box-shadow:var(--shadow)}
+
+  /* ====== RESULT SUMMARY ====== */
+  .result-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin-top:20px;box-shadow:var(--shadow-sm);display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+  .score-circle{width:118px;height:118px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:6px solid var(--primary);background:#fff}
+  .score-circle .big{font-size:1.9rem;font-weight:800;line-height:1}
+  .score-circle .sub{font-size:.76rem;color:var(--text-soft);margin-top:3px;font-weight:600}
+  .result-stats{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 14px;font-size:.89rem;color:var(--text-muted)}
+  .filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .filter-chip{padding:6px 12px;border-radius:999px;border:1px solid var(--border-strong);background:#fff;font-size:.81rem;font-weight:600;cursor:pointer;color:var(--text-muted)}
+  .filter-chip.active{background:var(--text);border-color:var(--text);color:#fff}
+
+  /* ====== MODAL ====== */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:100;display:grid;place-items:center;padding:16px}
+  .modal{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+  .modal h3{margin:0 0 8px;font-size:1.08rem}
+  .modal p{margin:0 0 16px;color:var(--text-muted);font-size:.91rem;white-space:pre-line}
+  .modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+
+  @media (max-width:920px){
+    .hist-charts{grid-template-columns:1fr}
+    .hist-kpis{grid-template-columns:repeat(2,1fr)}
+    .hist-toolbar{grid-template-columns:1fr}
+    .exam-layout{grid-template-columns:1fr}
+    .nav-sidebar{display:none;position:fixed;right:14px;bottom:64px;left:14px;top:auto;max-height:56vh;overflow-y:auto;z-index:55;box-shadow:0 14px 34px rgba(0,0,0,.16)}
+    .nav-sidebar.open{display:block}
+    .mobile-nav-fab{display:inline-flex}
+    .result-box{grid-template-columns:1fr;text-align:center;justify-items:center}
+    .result-stats{justify-content:center}
+  }
+  @media (max-width:740px){.table-wrap{display:none}.hist-mobile-cards{display:flex}}
+  @media (max-width:540px){.home-card{padding:24px 18px 20px}.q-card{padding:14px}.tf-row{grid-template-columns:1fr;gap:8px}.seg-btn{font-size:.78rem;padding:8px 5px}}
+</style>
+</head>
+<body>
+
+<!-- ==================== HOME VIEW (TỐI GIẢN) ==================== -->
+<main id="homeView" class="home-screen">
+  <div class="home-card">
+    <div class="home-brand">
+      <div class="tag">Tin học 10 · Cuối kỳ I</div>
+      <h1>Ôn tập Trắc nghiệm</h1>
+      <p id="modeSubtitle">12 câu nhiều lựa chọn + 4 câu Đúng/Sai · 20 phút</p>
+    </div>
+
+    <form onsubmit="event.preventDefault(); startNewExam();">
+      <div class="field">
+        <label for="studentName">Họ và tên</label>
+        <input type="text" id="studentName" placeholder="Nhập họ và tên" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="studentClass">Lớp</label>
+        <input type="text" id="studentClass" placeholder="Ví dụ: 10A1" />
+      </div>
+
+      <div class="field">
+        <label>Chế độ</label>
+        <div class="seg-group">
+          <button type="button" class="seg-btn active" id="modeExamBtn" onclick="pickHomeMode('exam')">Đề chuẩn (12 + 4)</button>
+          <button type="button" class="seg-btn" id="modeOutlineBtn" onclick="pickHomeMode('outline')">Ôn đề cương (58 + 12)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Hiển thị kết quả</label>
+        <div class="seg-group">
+          <button type="button" class="seg-btn active" id="fbEndBtn" onclick="pickHomeFeedback('end')">Làm xong mới hiện</button>
+          <button type="button" class="seg-btn" id="fbInstBtn" onclick="pickHomeFeedback('instant')">Hiện trực tiếp</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px">Bắt đầu làm bài</button>
+    </form>
+
+    <div class="home-divider"></div>
+    <div class="home-links">
+      <span id="poolInfo">120 câu TN · 30 câu Đ/S</span>
+      <button type="button" class="link-btn" onclick="openHistoryPage()">Lịch sử (<span id="navHistCount">0</span>) →</button>
+    </div>
+  </div>
+  <div class="home-foot">Đề chuẩn bám sát ma trận 20 phút · Không cần Internet</div>
+</main>
+
+<!-- ==================== HISTORY VIEW ==================== -->
+<div id="historyView" class="hidden">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-title">
+        <strong>Lịch sử làm bài</strong>
+        <span>Lưu tối đa 100 bài thi trên thiết bị này</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline btn-sm" onclick="exportHistoryCSV()" id="btnExportCsv">Xuất CSV</button>
+        <button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="confirmClearHistory()" id="btnClearHistFull">Xóa tất cả</button>
+        <button class="btn btn-outline btn-sm" onclick="goHomeImmediate()">← Trang chủ</button>
+        <button class="btn btn-primary btn-sm" onclick="goHomeImmediate()">Làm bài mới</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" style="padding-bottom:44px">
+    <div class="hist-kpis" id="histKpis"></div>
+
+    <div class="hist-charts" id="histChartsWrap">
+      <div class="panel">
+        <h3><span>Tiến bộ điểm số (12 bài gần nhất)</span><span style="font-size:.75rem;color:var(--text-soft);font-weight:500">Tỉ lệ đạt %</span></h3>
+        <div id="histProgressChart" class="progress-chart"></div>
+      </div>
+      <div class="panel">
+        <h3><span>Năng lực theo chủ đề</span><span style="font-size:.75rem;color:var(--text-soft);font-weight:500">Cộng dồn</span></h3>
+        <div id="histTopicStats"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>
+        <span>Danh sách bài đã làm</span>
+        <span style="font-size:.8rem;color:var(--text-soft);font-weight:500" id="histFilterSummary"></span>
+      </h3>
+
+      <div class="hist-toolbar" id="histToolbar">
+        <input type="text" id="histSearch" placeholder="Tìm theo tên, lớp hoặc mã đề..." oninput="renderHistoryListOnly()" />
+        <select id="histModeFilter" onchange="renderHistoryListOnly()">
+          <option value="all">Tất cả chế độ</option>
+          <option value="exam">Đề chuẩn (12 + 4)</option>
+          <option value="outline">Ôn đề cương (58 + 12)</option>
+        </select>
+        <select id="histSort" onchange="renderHistoryListOnly()">
+          <option value="newest">Sắp xếp: Mới nhất</option>
+          <option value="oldest">Sắp xếp: Cũ nhất</option>
+          <option value="highest">Sắp xếp: Tỉ lệ cao nhất</option>
+          <option value="lowest">Sắp xếp: Tỉ lệ thấp nhất</option>
+        </select>
+      </div>
+
+      <div class="table-wrap" id="histTableWrap">
+        <table class="hist-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Họ tên / Lớp</th>
+              <th>Chế độ</th>
+              <th>Ngày giờ</th>
+              <th>Thời gian</th>
+              <th>Điểm</th>
+              <th style="text-align:right">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="histTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="hist-mobile-cards" id="histMobileCards"></div>
+      <div id="histEmptyState" class="empty-state hidden"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ==================== EXAM / REVIEW VIEW ==================== -->
+<div id="examView" class="hidden">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-title">
+        <strong id="topbarTitle">Tin học 10 · Mã đề #1001</strong>
+        <span id="topbarSubtitle">Học sinh</span>
+      </div>
+      <div class="topbar-actions">
+        <span class="live-chip hidden" id="liveScoreChip">Điểm: 0</span>
+        <span class="live-chip" id="progChip">0 / 16</span>
+        <div class="timer-box" id="timerBox">20:00</div>
+        <button class="btn btn-success btn-sm" id="btnSubmitTop" onclick="openSubmitModal()">Nộp bài</button>
+        <button class="btn btn-outline btn-sm hidden" id="btnBackHistTop" onclick="openHistoryPage()">Lịch sử</button>
+        <button class="btn btn-primary btn-sm hidden" id="btnNewExamTop" onclick="startNewExam()">Làm đề mới</button>
+        <button class="btn btn-ghost btn-sm" onclick="confirmGoHome()">Trang chủ</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div id="resultSummary" class="hidden"></div>
+
+    <div class="exam-layout">
+      <div id="questionsArea"></div>
+
+      <aside class="nav-sidebar" id="navSidebar">
+        <div class="nav-group-label" id="navP1Label">Phần I</div>
+        <div class="nav-grid" id="navP1"></div>
+        <div class="nav-group-label" id="navP2Label">Phần II</div>
+        <div class="nav-grid" id="navP2"></div>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:7px" id="sidebarActions">
+          <button class="btn btn-success btn-sm" style="width:100%" id="btnSubmitSide" onclick="openSubmitModal()">Nộp bài</button>
+          <button class="btn btn-outline btn-sm" style="width:100%" onclick="scrollToFirstUnanswered()">Câu chưa làm</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <button class="btn btn-primary btn-sm mobile-nav-fab" onclick="toggleMobileNav()">Câu hỏi</button>
+</div>
+
+<!-- ==================== MODAL ==================== -->
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal">
+    <h3 id="modalTitle">Xác nhận</h3>
+    <p id="modalBody"></p>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   1. NGÂN HÀNG CÂU HỎI PHẦN I: 120 CÂU (BÁM SÁT MA TRẬN 2026–2027)
+      Slot nội bộ (KHÔNG hiển thị lên đề thi):
+      - b2_b  : C1   (Bài 2  - Biết)   = 10 câu
+      - b8_b  : C2   (Bài 8  - Biết)   = 10 câu
+      - b9_b  : C3   (Bài 9  - Biết)   = 10 câu
+      - b11_b : C4   (Bài 11 - Biết)   = 14 câu
+      - b15_h : C5,6 (Bài 15 - Hiểu)   = 16 câu
+      - b15_vd: C7,8 (Bài 15 - VD)     = 18 câu
+      - b19_b : C9,10(Bài 19 - Biết)   = 14 câu
+      - b19_h : C11,12(Bài 19- Hiểu)   = 16 câu
+      - extra : Bài 16–18 (dùng cho Ôn đề cương 58 câu) = 12 câu
+      Tổng = 10+10+10+14+16+18+14+16+12 = 120 câu.
+      Trong đó có đúng 58 câu outline:true (dc01..dc05, dc08..dc60).
+   ========================================================================= */
+const TOPICS = {
+  t1: { name: "Chủ đề A: Máy tính & Xã hội tri thức", color: "#6366f1" },
+  t2: { name: "Chủ đề B: Mạng máy tính & Internet", color: "#0284c7" },
+  t3: { name: "Chủ đề D: Đạo đức, PL & Bản quyền", color: "#9333ea" },
+  t4: { name: "Chủ đề E: Đồ họa vectơ (Inkscape)", color: "#0d9488" },
+  t5: { name: "Chủ đề F: Lập trình Python cơ bản", color: "#ea580c" }
+};
+
+const BANK_MCQ = [
+  // ===== C1: BÀI 2 - BIẾT (10 câu: 5 dc + 5 ex) =====
+  {id:"dc01",outline:true,outlineNo:1,slot:"b2_b",topic:"t1",hard:false,q:"Nền kinh tế tri thức chủ yếu dựa vào yếu tố nào sau đây?",options:["Tri thức.","Con người.","Khoa học.","Công nghệ cao."],ans:0,exp:"Nền kinh tế tri thức chủ yếu dựa vào việc tạo ra, phổ biến và sử dụng tri thức để tạo giá trị kinh tế.",tip:"Ôn khái niệm Nền kinh tế tri thức."},
+  {id:"dc02",outline:true,outlineNo:2,slot:"b2_b",topic:"t1",hard:false,q:"Cách mạng công nghiệp 4.0 bắt đầu diễn ra vào lúc nào?",options:["Cuối thế kỉ XX đầu thế kỉ XXI.","Đầu thế kỉ XXI.","Cuối thế kỉ XVIII đầu thế kỉ XIX.","Cuối thế kỉ XIX đầu thế kỉ XX."],ans:1,exp:"Cách mạng công nghiệp lần thứ tư (CMCN 4.0) bắt đầu diễn ra từ đầu thế kỉ XXI trên nền tảng công nghệ số.",tip:"Mốc thời gian CMCN 4.0."},
+  {id:"dc03",outline:true,outlineNo:3,slot:"b2_b",topic:"t1",hard:true,q:"Trong các thành tựu sau, đâu là thành tựu thuộc lĩnh vực quản lí dữ liệu?",options:["Hệ quản trị cơ sở dữ liệu.","Hệ điều hành.","Mạng máy tính.","Ngôn ngữ lập trình."],ans:0,exp:"Hệ quản trị cơ sở dữ liệu (DBMS) chuyên phục vụ tổ chức, lưu trữ, khai thác và quản lí dữ liệu.",tip:"Phân loại các thành tựu nổi bật của Tin học."},
+  {id:"dc04",outline:true,outlineNo:4,slot:"b2_b",topic:"t1",hard:false,q:"Tin học và máy tính là cơ sở của sự ra đời và phát triển của yếu tố nào sau đây?",options:["Xã hội tin học hóa.","Nền kinh tế tri thức.","Mạng máy tính.","Internet."],ans:1,exp:"Tin học và máy tính là nền tảng thúc đẩy sự ra đời và phát triển của nền kinh tế tri thức.",tip:"Vai trò của Tin học đối với nền kinh tế tri thức."},
+  {id:"dc05",outline:true,outlineNo:5,slot:"b2_b",topic:"t1",hard:false,q:"Thiết bị thông minh là một hệ thống như thế nào?",options:["Hệ thống xử lí thông tin.","Hệ thống định vị.","Hệ thống phân phối.","Hệ thống tự động."],ans:0,exp:"Thiết bị thông minh về bản chất là một hệ thống xử lí thông tin có khả năng tự chủ nhất định và kết nối mạng.",tip:"Bản chất thiết bị thông minh."},
+  {id:"ex01",outline:false,slot:"b2_b",topic:"t1",hard:true,q:"Trong các thiết bị sau, thiết bị nào KHÔNG được xem là thiết bị thông minh?",options:["Điện thoại thông minh (smartphone).","Máy tính bảng (tablet) có kết nối Wi-Fi.","Đồng hồ lịch vạn niên treo tường không có khả năng kết nối mạng hay xử lí tự chủ.","Camera an ninh kết nối Internet tự cảnh báo khi có chuyển động."],ans:2,exp:"Thiết bị thông minh phải có khả năng xử lí thông tin tự chủ ở mức độ nhất định và kết nối, trao đổi dữ liệu.",tip:"Khái niệm và dấu hiệu nhận biết thiết bị thông minh."},
+  {id:"ex02",outline:false,slot:"b2_b",topic:"t1",hard:true,q:"Chức năng cốt lõi nào giúp phân biệt rõ nền kinh tế tri thức với nền kinh tế nông nghiệp hay công nghiệp truyền thống?",options:["Phụ thuộc chủ yếu vào khai thác tài nguyên khoáng sản.","Dựa vào việc sản xuất, phân phối và ứng dụng tri thức, công nghệ thông tin.","Chỉ sử dụng sức lao động thủ công số lượng lớn.","Hoàn toàn không cần sử dụng máy tính hay mạng."],ans:1,exp:"Trong nền kinh tế tri thức, tri thức là lực lượng sản xuất trực tiếp và tạo giá trị gia tăng lớn nhất.",tip:"Đặc trưng cốt lõi của nền kinh tế tri thức."},
+  {id:"ex03",outline:false,slot:"b2_b",topic:"t1",hard:false,q:"Vai trò chủ chốt của thiết bị thông minh trong cuộc Cách mạng công nghiệp lần thứ tư (CMCN 4.0) là gì?",options:["Thay thế hoàn toàn con người trong việc sáng tạo các định lí toán học.","Là thành phần chủ chốt thu thập và truyền dữ liệu trong các hệ thống IoT (Internet of Things).","Cung cấp toàn bộ điện năng cho xã hội.","Chỉ phục vụ duy nhất nhu cầu nghe nhạc và chơi trò chơi."],ans:1,exp:"Thiết bị thông minh đóng vai trò thu thập, xử lí cục bộ và truyền dữ liệu trong mạng lưới IoT.",tip:"Vai trò thiết bị thông minh trong CMCN 4.0."},
+  {id:"ex04",outline:false,slot:"b2_b",topic:"t1",hard:true,q:"Đặc trưng nào sau đây mô tả đúng chức năng của một thiết bị thông minh?",options:["Bắt buộc phải có con người bấm trực tiếp từng bước mới chạy được.","Có thể hoạt động tự chủ một phần nhờ phần mềm điều khiển cài sẵn và kết nối trao đổi dữ liệu.","Không bao giờ sử dụng nguồn điện.","Chỉ lưu trữ dữ liệu dạng giấy."],ans:1,exp:"Thiết bị thông minh là hệ thống xử lí thông tin hoạt động tự chủ ở mức độ nhất định và có khả năng kết nối mạng.",tip:"3 chức năng/đặc trưng của thiết bị thông minh."},
+  {id:"ex05",outline:false,slot:"b2_b",topic:"t1",hard:false,q:"Cặp hệ điều hành nào hiện phổ biến nhất trên điện thoại thông minh và máy tính bảng?",options:["Android của Apple và iOS của Google.","iOS của Apple và Android của Google.","Windows và macOS.","Linux và Symbian."],ans:1,exp:"iOS do Apple phát triển, Android do Google phát triển. Chú ý tránh bẫy đảo hãng.",tip:"Đọc kỹ hãng gắn với hệ điều hành."},
+
+  // ===== C2: BÀI 8 - BIẾT (10 câu: 5 dc + 5 ex) =====
+  {id:"dc08",outline:true,outlineNo:8,slot:"b8_b",topic:"t2",hard:true,q:"PaaS là viết tắt của dịch vụ cho thuê nào sau đây?",options:["Phần mềm ứng dụng.","Phần mềm dịch vụ.","Nền tảng.","Cơ sở dữ liệu."],ans:2,exp:"PaaS (Platform as a Service) là dịch vụ cho thuê nền tảng điện toán đám mây.",tip:"Nhớ: IaaS (Hạ tầng), PaaS (Nền tảng), SaaS (Phần mềm ứng dụng)."},
+  {id:"dc09",outline:true,outlineNo:9,slot:"b8_b",topic:"t2",hard:false,q:"Các LAN có thể kết nối với nhau thông qua thiết bị nào sau đây?",options:["Switch.","Hub.","Router.","Mạng Internet."],ans:2,exp:"Router (bộ định tuyến) dùng để kết nối các mạng LAN khác nhau và định tuyến gói tin.",tip:"Switch/Hub trong nội bộ LAN; Router nối các LAN."},
+  {id:"dc10",outline:true,outlineNo:10,slot:"b8_b",topic:"t2",hard:false,q:"Theo phạm vi hoạt động, các mạng có thể chia thành mấy loại?",options:["Mạng cục bộ và mạng diện rộng.","Mạng cục bộ và mạng toàn cầu.","Mạng bộ phận và mạng diện rộng.","Mạng bộ phận và mạng toàn cầu."],ans:0,exp:"Theo phạm vi địa lí, mạng chia thành mạng cục bộ (LAN) và mạng diện rộng (WAN).",tip:"Phân loại mạng theo phạm vi địa lí."},
+  {id:"dc11",outline:true,outlineNo:11,slot:"b8_b",topic:"t2",hard:false,q:"SaaS là viết tắt của dịch vụ cho thuê nào sau đây?",options:["Phần mềm ứng dụng.","Phần mềm lưu trữ.","Nền tảng.","Phần mềm dịch vụ."],ans:0,exp:"SaaS (Software as a Service) là mô hình cho thuê phần mềm ứng dụng qua Internet.",tip:"Ví dụ SaaS: Google Docs, Canva, ChatGPT, Gemini."},
+  {id:"dc12",outline:true,outlineNo:12,slot:"b8_b",topic:"t2",hard:false,q:"Việc chia sẻ tài nguyên mạng theo nhu cầu qua Internet miễn phí hoặc trả phí theo hạn mức sử dụng được gọi là gì?",options:["Thuê phần cứng.","Thuê ứng dụng.","Thuê phần mềm.","Điện toán đám mây."],ans:3,exp:"Đó là định nghĩa chuẩn của Điện toán đám mây (Cloud Computing).",tip:"Khái niệm Điện toán đám mây."},
+  {id:"ex06",outline:false,slot:"b8_b",topic:"t2",hard:true,q:"Trong mô hình điện toán đám mây, dịch vụ IaaS (Infrastructure as a Service) cung cấp loại tài nguyên cơ bản nào?",options:["Cho thuê phần mềm soạn thảo văn bản trực tuyến.","Cho thuê hạ tầng CNTT (máy chủ ảo, không gian lưu trữ, mạng) qua Internet.","Cho thuê đĩa CD cài hệ điều hành.","Cho thuê thiết bị máy in đặt tại gia đình."],ans:1,exp:"IaaS là dịch vụ cho thuê hạ tầng cơ sở (Infrastructure) như máy chủ ảo, bộ nhớ, tài nguyên mạng.",tip:"Phân biệt 3 dịch vụ đám mây cơ bản: IaaS, PaaS, SaaS."},
+  {id:"ex07",outline:false,slot:"b8_b",topic:"t2",hard:true,q:"Nhóm nào sau đây liệt kê đúng tên 3 loại dịch vụ điện toán đám mây cơ bản?",options:["LAN, WAN, MAN.","IaaS, PaaS, SaaS.","HTTP, FTP, SMTP.","CPU, RAM, ROM."],ans:1,exp:"Ba dịch vụ cơ bản của điện toán đám mây là IaaS (Hạ tầng), PaaS (Nền tảng) và SaaS (Phần mềm ứng dụng).",tip:"Nhớ tên viết tắt 3 loại dịch vụ đám mây."},
+  {id:"ex08",outline:false,slot:"b8_b",topic:"t2",hard:true,q:"Các công cụ như Gmail, Google Docs, Google Drive, ChatGPT hay Gemini sử dụng trực tiếp trên trình duyệt thuộc loại dịch vụ đám mây nào?",options:["IaaS.","PaaS.","SaaS.","LAN nội bộ."],ans:2,exp:"Người dùng cuối mở trình duyệt sử dụng trực tiếp phần mềm ứng dụng qua Internet → mô hình SaaS.",tip:"Ứng dụng dùng ngay qua web → SaaS."},
+  {id:"ex09",outline:false,slot:"b8_b",topic:"t2",hard:false,q:"Một công ty phần mềm thuê môi trường lập trình, máy chủ cơ sở dữ liệu và công cụ triển khai ứng dụng trên đám mây (không phải tự cài hạ tầng). Đây là dịch vụ nào?",options:["SaaS.","PaaS.","Phần cứng rời.","Mạng Bluetooth."],ans:1,exp:"Cho thuê nền tảng để xây dựng, kiểm thử và triển khai ứng dụng là PaaS.",tip:"Nền tảng phát triển ứng dụng → PaaS."},
+  {id:"ex10",outline:false,slot:"b8_b",topic:"t2",hard:false,q:"Hệ thống kết nối vạn vật IoT (Internet of Things) dùng để làm gì?",options:["Kết nối các thiết bị thông minh qua mạng để tự động thu thập, trao đổi và xử lí dữ liệu.","Chỉ kết nối các máy in trong một phòng học.","Tạo phần mềm diệt virus miễn phí.","Thay thế hoàn toàn cáp quang biển."],ans:0,exp:"IoT kết nối các thiết bị/vật dụng thông minh có cảm biến qua Internet để tự động thu thập và xử lí dữ liệu.",tip:"Khái niệm IoT."},
+
+  // ===== C3: BÀI 9 - BIẾT (10 câu: 4 dc + 6 ex) =====
+  {id:"dc13",outline:true,outlineNo:13,slot:"b9_b",topic:"t2",hard:true,q:"Bản chất nào sau đây là của virus?",options:["Là sinh vật có thể thấy được.","Các đoạn mã độc.","Các phần mềm hoàn chỉnh.","Các đoạn mã độc gắn với một phần mềm."],ans:3,exp:"Virus là các đoạn mã độc gắn kèm với một phần mềm hoặc tệp chương trình khác để lây nhiễm khi chạy.",tip:"Phân biệt Virus vs Worm vs Trojan."},
+  {id:"dc14",outline:true,outlineNo:14,slot:"b9_b",topic:"t2",hard:true,q:"Các loại phần mềm nào sau đây là độc hại?",options:["Worm, Kaspersky, Virus, Trojan.","Worm, Trojan, Keylogger, Rootkit.","Virus, Worm, Trojan.","Virus, Sâu Code Red, BKAV."],ans:2,exp:"Virus, Worm (sâu máy tính) và Trojan (ngựa thành Tơ-roa) là các loại phần mềm độc hại cơ bản trọng tâm. Kaspersky và BKAV là phần mềm diệt virus.",tip:"Nhận diện tên phần mềm độc hại vs diệt virus."},
+  {id:"dc16",outline:true,outlineNo:16,slot:"b9_b",topic:"t2",hard:true,q:"Bản chất của Worm, sâu máy tính là gì sau đây?",options:["Nhiều đoạn mã độc.","Một đoạn mã độc.","Chương trình hoàn chỉnh.","Tất cả đáp án trên đều đúng."],ans:2,exp:"Sâu máy tính (Worm) là một chương trình hoàn chỉnh, có thể tự nhân bản và lây lan qua mạng.",tip:"Virus = đoạn mã gắn tệp; Worm = chương trình hoàn chỉnh."},
+  {id:"dc17",outline:true,outlineNo:17,slot:"b9_b",topic:"t2",hard:true,q:"Trojan là phần mềm nào sau đây?",options:["Phần mềm độc hại có khả năng lây nhiễm.","Phần mềm độc hại để ăn cắp thông tin và gây hại cho thiết bị.","Phần mềm nội gián để ăn cắp thông tin và chiếm đoạt quyền trên máy.","Phần mềm độc hại để chiếm đoạt quyền trên máy và có khả năng lây nhiễm."],ans:2,exp:"Trojan là phần mềm nội gián ngụy trang hợp pháp nhằm đánh cắp thông tin và chiếm quyền điều khiển máy.",tip:"Trojan = phần mềm nội gián."},
+  {id:"ex11",outline:false,slot:"b9_b",topic:"t2",hard:true,q:"Loại phần mềm độc hại nào có chức năng âm thầm ghi lại toàn bộ các phím mà người dùng bấm trên bàn phím (nhằm đánh cắp mật khẩu, tài khoản)?",options:["Keylogger.","Antivirus.","Browser.","Firewall."],ans:0,exp:"Keylogger chuyên ghi nhận thao tác bàn phím gửi về cho kẻ tấn công để đánh cắp mật khẩu.",tip:"Chức năng các loại phần mềm độc hại."},
+  {id:"ex12",outline:false,slot:"b9_b",topic:"t2",hard:true,q:"Loại mã độc nào thường được thiết kế để chiếm quyền điều khiển sâu nhất trong hệ thống và ẩn giấu sự tồn tại của nó khỏi các công cụ kiểm tra thông thường?",options:["Rootkit.","Excel.","Paint.","Google Translate."],ans:0,exp:"Rootkit là phần mềm độc hại cho phép truy cập quyền quản trị sâu và che giấu dấu vết mã độc khác.",tip:"Nhận diện chức năng Rootkit."},
+  {id:"ex13",outline:false,slot:"b9_b",topic:"t2",hard:false,q:"Nhận định nào mô tả đúng chức năng của phần mềm gián điệp (Spyware)?",options:["Tự động tối ưu tốc độ quạt tản nhiệt.","Thu thập thông tin, thói quen và dữ liệu cá nhân của người dùng mà không được sự cho phép.","Tạo bản vẽ đồ họa vectơ.","Dịch văn bản đa ngôn ngữ."],ans:1,exp:"Spyware bí mật thu thập dữ liệu, lịch sử duyệt web, thông tin nhạy cảm gửi cho bên thứ ba.",tip:"Khái niệm phần mềm gián điệp Spyware."},
+  {id:"ex14",outline:false,slot:"b9_b",topic:"t2",hard:true,q:"Hình thức tấn công mạng giả mạo tổ chức uy tín (ngân hàng, nhà mạng) qua email/SMS nhằm lừa người dùng tiết lộ mật khẩu hoặc mã OTP được gọi là gì?",options:["Phishing (lừa đảo trực tuyến).","Compression (nén tệp).","Encryption (mã hóa).","Backup (sao lưu)."],ans:0,exp:"Phishing giả danh thương hiệu đáng tin cậy để đánh cắp thông tin đăng nhập, OTP, tài khoản ngân hàng.",tip:"Khái niệm Phishing."},
+  {id:"ex15",outline:false,slot:"b9_b",topic:"t2",hard:false,q:"Nhóm phần mềm nào sau đây dùng để PHÒNG CHỐNG phần mềm độc hại (KHÔNG phải mã độc)?",options:["Virus, Worm, Trojan.","Windows Defender, Kaspersky, BKAV.","Keylogger, Rootkit, Spyware.","Trojan, Ransomware, Worm."],ans:1,exp:"Windows Defender, Kaspersky, BKAV là các phần mềm bảo vệ, quét và diệt virus.",tip:"Tránh nhầm tên phần mềm diệt virus với mã độc."},
+  {id:"ex16",outline:false,slot:"b9_b",topic:"t2",hard:true,q:"Điểm khác biệt cơ bản nhất về khả năng tự chạy giữa Virus và Sâu máy tính (Worm) là gì?",options:["Virus là chương trình độc lập, còn Worm cần tệp chủ.","Virus cần gắn vào phần mềm/tệp chủ mới kích hoạt; Worm là chương trình hoàn chỉnh tự nhân bản và lây lan qua mạng.","Cả hai đều là phần mềm diệt virus.","Cả hai chỉ hoạt động khi không có điện."],ans:1,exp:"Virus phụ thuộc tệp chủ; Worm là chương trình hoàn chỉnh tự lan truyền qua mạng.",tip:"So sánh Virus và Worm."},
+
+  // ===== C4: BÀI 11 - BIẾT (14 câu: 11 dc + 3 ex) =====
+  {id:"dc15",outline:true,outlineNo:15,slot:"b11_b",topic:"t3",hard:false,q:"Khi bị bắt nạt trên mạng, một trong những việc nên làm là gì sau đây?",options:["Chia sẻ với bố mẹ hoặc thầy cô.","Xóa ngay mọi tin nhắn và bằng chứng.","Tranh luận, cãi vã với kẻ bắt nạt.","Im lặng và chịu đựng một mình."],ans:0,exp:"Cần giữ bằng chứng và chia sẻ ngay với bố mẹ hoặc thầy cô để được hỗ trợ kịp thời.",tip:"Nguyên tắc xử lí bắt nạt mạng."},
+  {id:"dc18",outline:true,outlineNo:18,slot:"b11_b",topic:"t3",hard:false,q:"Theo em, ứng xử trên môi trường số được hiểu là gì?",options:["Cách thức con người hành xử, giao tiếp và tuân thủ các chuẩn mực đạo đức, pháp luật khi tham gia không gian mạng.","Việc sử dụng máy tính và kết nối Internet để chơi game hoặc giải trí trực tuyến.","Chỉ là việc bảo vệ mật khẩu và tài khoản cá nhân không cho người khác biết.","Việc chia sẻ toàn bộ thông tin tìm thấy trên mạng xã hội cho mọi người cùng biết."],ans:0,exp:"Ứng xử số bao gồm giao tiếp văn minh và tuân thủ chuẩn mực đạo đức, pháp luật khi tham gia không gian mạng.",tip:"Khái niệm ứng xử trên môi trường số."},
+  {id:"dc19",outline:true,outlineNo:19,slot:"b11_b",topic:"t3",hard:false,q:"Quyền tác giả được hiểu là gì?",options:["Quyền của tổ chức, cá nhân đối với tác phẩm do mình sáng tạo ra hoặc sở hữu.","Quyền của bất kì ai cũng có thể tự do chỉnh sửa và phát hành lại một sản phẩm trên Internet.","Quyền độc quyền truy cập vào mạng Internet của một quốc gia.","Quyền bán lại các thiết bị phần cứng điện tử đã qua sử dụng."],ans:0,exp:"Quyền tác giả là quyền hợp pháp đối với tác phẩm do tổ chức, cá nhân sáng tạo ra hoặc sở hữu.",tip:"Định nghĩa quyền tác giả."},
+  {id:"dc20",outline:true,outlineNo:20,slot:"b11_b",topic:"t3",hard:false,q:"Hành vi nào sau đây vi phạm quyền tác giả khi sử dụng tài liệu trên Internet?",options:["Sao chép bài viết của người khác rồi đăng lại trên trang cá nhân nhưng ghi rõ tên tác giả và nguồn gốc.","Sử dụng một đoạn ngắn trong bài báo khoa học để trích dẫn kèm chú thích đầy đủ.","Tải một bài hát có bản quyền từ mạng rồi cắt ghép, đăng tải lại lên kênh cá nhân và nhận là do mình sáng tác.","Đọc một cuốn sách điện tử miễn phí do chính tác giả phát hành công khai trên website cá nhân."],ans:2,exp:"Cắt ghép và mạo nhận là tác phẩm mình sáng tác vi phạm nghiêm trọng cả quyền nhân thân và quyền tài sản.",tip:"Phân biệt trích dẫn hợp pháp và đạo nhái/mạo nhận."},
+  {id:"dc21",outline:true,outlineNo:21,slot:"b11_b",topic:"t3",hard:false,q:"Khi ta sử dụng hình ảnh hoặc bài viết của người khác cho bài thuyết trình trên lớp, việc làm nào sau đây thể hiện đúng văn hóa tôn trọng bản quyền?",options:["Xóa chữ kí hoặc logo của tác giả gốc để slide thuyết trình đẹp và chuyên nghiệp hơn.","Ghi rõ tên tác giả và nguồn gốc của hình ảnh hoặc bài viết đó trong slide.","Đóng dấu tên của mình lên hình ảnh của người khác trước khi đem đi thuyết trình.","Chỉ sử dụng khi thấy cô không nhìn thấy hoặc không kiểm tra nguồn."],ans:1,exp:"Ghi rõ tên tác giả và nguồn gốc tài liệu thể hiện sự trung thực và tôn trọng bản quyền.",tip:"Luôn dẫn nguồn khi làm bài thuyết trình."},
+  {id:"dc22",outline:true,outlineNo:22,slot:"b11_b",topic:"t3",hard:false,q:"Hành vi nào sau đây là sai khi giao tiếp trên môi trường số?",options:["Nhắn tin động viên bạn bè đang gặp áp lực trong học tập.","Sử dụng từ ngữ lịch sự, tôn trọng người đối thoại trong nhóm chat lớp.","Bình luận bịa đặt, xúc phạm danh dự và nhân phẩm của người khác trên mạng xã hội.","Chia sẻ thông tin chính thống về phòng chống dịch bệnh từ cơ quan y tế Nhà nước."],ans:2,exp:"Bình luận bịa đặt, xúc phạm danh dự, nhân phẩm trái chuẩn mực đạo đức và vi phạm pháp luật.",tip:"Chuẩn mực giao tiếp trên môi trường số."},
+  {id:"dc23",outline:true,outlineNo:23,slot:"b11_b",topic:"t3",hard:false,q:"Giấy phép Creative Commons (CC) được dùng để làm gì?",options:["Cấm tuyệt đối mọi người không được sao chép tác phẩm dưới bất kì hình thức nào.","Giúp tác giả chia sẻ tác phẩm của mình một cách công khai kèm theo các điều kiện sử dụng rõ ràng cho cộng đồng.","Yêu cầu người dùng phải trả một khoản phí bản quyền cao mới được đọc tài liệu.","Cho phép người dùng hack hoặc xâm nhập vào hệ thống mạng của tác giả hợp pháp."],ans:1,exp:"CC giúp tác giả chia sẻ tác phẩm công khai cho cộng đồng theo các điều kiện sử dụng minh bạch.",tip:"Mục đích của giấy phép Creative Commons."},
+  {id:"dc24",outline:true,outlineNo:24,slot:"b11_b",topic:"t3",hard:false,q:"Bạn A sưu tầm được một bức ảnh thiết kế rất đẹp trên mạng và muốn đăng lên blog cá nhân. Cách xử lý nào sau đây là phù hợp nhất?",options:["Cứ lấy đăng thoải mái vì ảnh đã xuất hiện trên Internet thì đương nhiên là \"của chung\".","Xin phép tác giả (nếu liên lạc được) hoặc kiểm tra giấy phép của bức ảnh và ghi nhận nguồn đầy đủ.","Cắt bỏ phần góc ảnh có chữ kí của tác giả để không ai biết nguồn gốc thật.","Chặn tài khoản của tác giả gốc để họ không nhìn thấy bài đăng của mình."],ans:1,exp:"Tài nguyên trên mạng vẫn thuộc bản quyền tác giả; cần xin phép hoặc kiểm tra giấy phép và ghi nguồn.",tip:"Không mặc định ảnh trên mạng là 'của chung'."},
+  {id:"dc25",outline:true,outlineNo:25,slot:"b11_b",topic:"t3",hard:false,q:"Việc tôn trọng bản quyền sản phẩm số mang lại ý nghĩa quan trọng nhất nào dưới đây?",options:["Khuyến khích sự sáng tạo và bảo vệ lợi ích chính đáng của người tạo ra sản phẩm.","Giúp người dùng không bao giờ phải trả bất kì khoản chi phí nào khi sử dụng phần mềm.","Làm cho tốc độ truyền tải mạng Internet trở nên nhanh hơn.","Giúp máy tính cá nhân không bao giờ bị nhiễm virus hoặc mã độc."],ans:0,exp:"Tôn trọng bản quyền tạo động lực sáng tạo và bảo vệ quyền lợi hợp pháp cho người làm ra sản phẩm.",tip:"Ý nghĩa cốt lõi của bảo vệ bản quyền."},
+  {id:"dc26",outline:true,outlineNo:26,slot:"b11_b",topic:"t3",hard:false,q:"Khi lướt mạng xã hội và thấy một tài khoản đăng tin đồn sai sự thật gây hoang mang dư luận, em nên làm gì?",options:["Bình luận thêm các chi tiết suy diễn để câu tương tác (like).","Chia sẻ ngay lập tức về trang cá nhân để nhiều người và bạn của mình cùng biết.","Báo cáo (report) bài viết vi phạm với quản trị viên và tuyệt đối không chia sẻ thông tin chưa kiểm chứng.","Nhắn tin đe dọa tài khoản đó bằng những lời lẽ thô tục, kích động."],ans:2,exp:"Báo cáo vi phạm và không chia sẻ tin chưa kiểm chứng là cách ứng xử an toàn, có trách nhiệm.",tip:"Phòng chống tin giả trên mạng xã hội."},
+  {id:"dc27",outline:true,outlineNo:27,slot:"b11_b",topic:"t3",hard:false,q:"Trường hợp nào dưới đây là sử dụng phần mềm hợp pháp?",options:["Tải phần mềm thương mại đắt tiền từ một trang web bẻ khóa (crack) trôi nổi để dùng miễn phí.","Mua bản quyền sử dụng phần mềm hoặc sử dụng các phần mềm mã nguồn mở / miễn phí do nhà phát hành cung cấp.","Sao chép đĩa cài đặt phần mềm của nhà trường rồi đem bán lại cho người khác kiếm lời.","Lấy mã nguồn của người khác, thay đổi tên tác giả rồi đem đi thương mại hóa."],ans:1,exp:"Mua quyền sử dụng hợp lệ hoặc dùng phần mềm nguồn mở/miễn phí chính thức là hợp pháp.",tip:"Tránh sử dụng phần mềm crack."},
+  {id:"ex17",outline:false,slot:"b11_b",topic:"t3",hard:true,q:"Theo Luật Sở hữu trí tuệ Việt Nam, quyền tác giả đối với tác phẩm số bao gồm hai nhóm quyền chính nào?",options:["Quyền nhân thân và quyền tài sản.","Quyền sử dụng và quyền xóa dữ liệu.","Quyền cá nhân và quyền tập thể.","Quyền miễn phí và quyền trả phí."],ans:0,exp:"Quyền tác giả gồm Quyền nhân thân (đặt tên, đứng tên, bảo vệ toàn vẹn) và Quyền tài sản (khai thác kinh tế).",tip:"2 nhóm quyền tác giả."},
+  {id:"ex18",outline:false,slot:"b11_b",topic:"t3",hard:true,q:"Trong các quyền sau của tác giả, quyền nào thuộc nhóm QUYỀN NHÂN THÂN?",options:["Cho thuê bản sao chương trình máy tính.","Đặt tên, đứng tên thật hoặc bút danh và bảo vệ sự toàn vẹn của tác phẩm.","Sao chép hàng loạt tác phẩm để bán.","Phân phối quảng cáo trên nền tảng số."],ans:1,exp:"Đặt tên, đứng tên, công bố, bảo vệ toàn vẹn tác phẩm là Quyền nhân thân.",tip:"Quyền nhân thân vs Quyền tài sản."},
+  {id:"ex19",outline:false,slot:"b11_b",topic:"t3",hard:true,q:"Khi tranh luận trong nhóm chat lớp, hành vi nào sau đây thể hiện cách giao tiếp THIẾU lịch sự trên môi trường số?",options:["Dùng từ ngữ nhẹ nhàng, tôn trọng quan điểm khác.","Lạm dụng viết TOÀN BỘ CHỮ IN HOA liên tục kèm lời lẽ mỉa mai.","Cảm ơn khi được bạn góp ý sửa lỗi.","Lắng nghe ý kiến giáo viên hướng dẫn."],ans:1,exp:"Trong văn hóa giao tiếp trực tuyến, viết CHỮ IN HOA liên tục mang sắc thái quát mắng, thiếu lịch sự.",tip:"Chuẩn mực giao tiếp trên môi trường số."},
+
+  // ===== C5, C6: BÀI 15 - HIỂU (16 câu: 11 dc + 5 ex) =====
+  {id:"dc28",outline:true,outlineNo:28,slot:"b15_h",topic:"t4",hard:false,q:"Thiết kế đồ họa được hiểu là gì?",options:["Quá trình sáng tạo thông điệp truyền thông bằng hình ảnh nhằm giải quyết vấn đề hoặc truyền tải thông tin hiệu quả.","Việc sử dụng máy ảnh kỹ thuật số để chụp lại các phong cảnh thiên nhiên ngoài thực tế.","Quá trình viết mã lệnh lập trình để tạo ra hệ thống đồ họa cho máy tính cá nhân.","Việc sửa chữa và lắp ráp các linh kiện phần cứng như màn hình, card đồ họa cho máy tính."],ans:0,exp:"Thiết kế đồ họa là quá trình sáng tạo thông điệp truyền thông bằng hình ảnh hiệu quả.",tip:"Khái niệm Thiết kế đồ họa."},
+  {id:"dc29",outline:true,outlineNo:29,slot:"b15_h",topic:"t4",hard:false,q:"Hai loại đồ họa máy tính phổ biến nhất hiện nay là gì?",options:["Đồ họa tĩnh và đồ họa động.","Đồ họa điểm ảnh và đồ họa vectơ.","Đồ họa 2D và đồ họa văn bản.","Đồ họa đen trắng và đồ họa màu."],ans:1,exp:"Hai loại chính là đồ họa điểm ảnh (Bitmap) và đồ họa vectơ (Vector).",tip:"So sánh Bitmap và Vector."},
+  {id:"dc30",outline:true,outlineNo:30,slot:"b15_h",topic:"t4",hard:false,q:"Đặc điểm nào sau đây đúng khi nói về ảnh đồ họa vectơ?",options:["Được tạo thành từ các điểm ảnh (pixel) sắp xếp theo dạng lưới.","Khi phóng to kích thước lên nhiều lần, hình ảnh sẽ bị vỡ nét hoặc mờ nhòe.","Được xác định bằng các đối tượng hình học thông qua phương trình toán học nên không bị vỡ nét khi phóng to.","Thường dùng để lưu trữ các bức ảnh chụp chân dung hoặc phong cảnh từ máy ảnh."],ans:2,exp:"Ảnh vectơ biểu diễn bằng phương trình toán học nên co giãn không bị vỡ nét.",tip:"Đặc trưng cốt lõi của ảnh vectơ."},
+  {id:"dc31",outline:true,outlineNo:31,slot:"b15_h",topic:"t4",hard:false,q:"Phần mềm nào sau đây dùng để thiết kế đồ họa vectơ mã nguồn mở, miễn phí được giới thiệu trong chương trình Tin học 10 (KNTT)?",options:["Adobe Photoshop.","Inkscape.","Microsoft Excel.","Audacity."],ans:1,exp:"Inkscape là phần mềm đồ họa vectơ miễn phí, mã nguồn mở dùng trong Tin học 10 (KNTT).",tip:"Inkscape (vectơ) vs Photoshop (điểm ảnh)."},
+  {id:"dc38",outline:true,outlineNo:38,slot:"b15_h",topic:"t4",hard:false,q:"Cần ít nhất bao nhiêu điểm để xác định một đường thẳng trong Inkscape?",options:["3.","4.","5.","2."],ans:3,exp:"Cần ít nhất 2 điểm để xác định một đoạn/đường thẳng.",tip:"Số điểm neo tối thiểu."},
+  {id:"dc39",outline:true,outlineNo:39,slot:"b15_h",topic:"t4",hard:true,q:"Phát biểu nào sau đây là sai?",options:["Các điểm nối giữa các đoạn có thể là điểm neo trơn hoặc điểm neo góc.","Độ cong tại mỗi điểm neo phụ thuộc điểm chỉ hướng và đường chỉ hướng.","Khi xác định điểm neo trên bản vẽ, cần xác định thêm các đoạn ở giữa để nối các điểm neo có sẵn.","Điểm neo góc thể hiện bởi một hình thoi."],ans:2,exp:"Các đoạn tự nối giữa các điểm neo liên tiếp khi vẽ bằng Pen, không cần xác định thủ công ở giữa.",tip:"Kiến thức điểm neo (Node) trong Inkscape."},
+  {id:"dc40",outline:true,outlineNo:40,slot:"b15_h",topic:"t4",hard:true,q:"Muốn đặt văn bản theo đường đã có, ta dùng lệnh nào sau đây?",options:["File / Put on Path.","Text / Put the Path.","Text / Put in Path.","Text / Put on Path."],ans:3,exp:"Lệnh chuẩn trong Inkscape là Text → Put on Path.",tip:"Text → Put on Path ↔ Remove from Path."},
+  {id:"dc41",outline:true,outlineNo:41,slot:"b15_h",topic:"t4",hard:true,q:"Khi chỉ muốn xuất tệp ảnh cho các đối tượng đang được chọn ta chọn phần nào sau đây?",options:["Filename.","Page.","Selection.","Image size."],ans:2,exp:"Selection xuất riêng đối tượng đang chọn.",tip:"Page / Document / Selection / Custom."},
+  {id:"dc42",outline:true,outlineNo:42,slot:"b15_h",topic:"t4",hard:false,q:"Hộp thoại nào sau đây được sử dụng để tạo nét đứt giữa hai đoạn thông tin?",options:["Find and Replace.","Paragraph.","Fill and stroke.","Group."],ans:2,exp:"Mở hộp thoại Fill and Stroke (thẻ Stroke style → Dashes) để tạo nét đứt.",tip:"Shift + Ctrl + F → Stroke style."},
+  {id:"dc43",outline:true,outlineNo:43,slot:"b15_h",topic:"t4",hard:false,q:"Trong Inkscape, định dạng tệp nào sau đây mặc định khi xuất hình ảnh ra bên ngoài?",options:[".jpg",".png",".svg",".bmp"],ans:1,exp:"Inkscape xuất mặc định ra định dạng .png.",tip:"Lưu gốc .svg; xuất ảnh .png."},
+  {id:"dc44",outline:true,outlineNo:44,slot:"b15_h",topic:"t4",hard:false,q:"Sau khi thiết lập các thông số, chọn lệnh nào sau đây để xuất ra tệp PNG?",options:["Selection.","Custom.","Page.","Export."],ans:3,exp:"Nhấn nút Export để thực hiện xuất tệp PNG.",tip:"Thao tác xuất ảnh trong Inkscape."},
+  {id:"ex20",outline:false,slot:"b15_h",topic:"t4",hard:true,q:"Quy trình ĐÚNG để xuất một thiết kế hoàn thiện từ Inkscape ra tệp ảnh PNG là gì?",options:["File → Save → Chọn đuôi .txt.","File → Export… → Chọn vùng xuất (Page/Document/Selection/Custom), đặt kích thước/độ phân giải và tên tệp → Nhấn Export.","Edit → Copy → Nhấn Delete.","Object → Group → Nhấn Esc."],ans:1,exp:"Vào File → Export (Shift+Ctrl+E), chọn vùng xuất, thiết lập kích thước/DPI, tên tệp rồi nhấn Export.",tip:"Các bước xuất sản phẩm hoàn thiện trong Inkscape."},
+  {id:"ex21",outline:false,slot:"b15_h",topic:"t4",hard:true,q:"Trong hộp thoại xuất ảnh PNG của Inkscape, sự khác biệt giữa tùy chọn vùng xuất Page và Selection là gì?",options:["Page chỉ xuất đúng phạm vi khung trang giấy; Selection chỉ xuất riêng các đối tượng đang được chọn.","Page chỉ xuất đối tượng đang chọn; Selection xuất toàn bộ trang giấy.","Cả hai xuất y hệt nhau.","Selection chỉ dùng khi lưu tệp .svg."],ans:0,exp:"Page cắt theo khung trang giấy; Selection ôm sát đối tượng đang chọn.",tip:"Phân biệt Page, Document, Selection, Custom."},
+  {id:"ex22",outline:false,slot:"b15_h",topic:"t4",hard:true,q:"Trong Inkscape, công cụ nào dùng để vẽ các đường cong tự do hoặc đường gấp khúc bằng cách đặt từng điểm nút (node)?",options:["Select and transform objects (mũi tên chọn).","Draw Bezier curves and straight lines (công cụ bút Pen).","Create and edit text objects (chữ A).","Zoom (kính lúp)."],ans:1,exp:"Công cụ Pen/Bezier dùng để đặt các điểm nút tạo đường thẳng và đường cong tự do.",tip:"Phân biệt chức năng các công cụ vẽ trong Toolbox."},
+  {id:"ex23",outline:false,slot:"b15_h",topic:"t4",hard:true,q:"Trong Inkscape, tổ hợp phím tắt nào giúp mở nhanh hộp thoại Fill and Stroke?",options:["Shift + Ctrl + E.","Shift + Ctrl + F.","Ctrl + G.","Ctrl + S."],ans:1,exp:"Shift + Ctrl + F mở hộp thoại Fill and Stroke; Shift + Ctrl + E mở hộp thoại Export.",tip:"Phím tắt Fill and Stroke vs Export."},
+  {id:"ex24",outline:false,slot:"b15_h",topic:"t4",hard:true,q:"Trong hộp thoại xuất ảnh PNG của Inkscape, tùy chọn vùng xuất nào sẽ xuất TOÀN BỘ các đối tượng có trên bản vẽ (kể cả phần nằm ngoài khung trang giấy)?",options:["Page.","Document (Drawing).","Selection.","Border."],ans:1,exp:"Document/Drawing xuất bao trọn mọi đối tượng đã vẽ, kể cả phần tràn ra ngoài khung trang.",tip:"4 vùng xuất ảnh trong Inkscape."},
+
+  // ===== C7, C8: BÀI 15 - VẬN DỤNG (18 câu: 7 dc + 11 ex) =====
+  {id:"dc32",outline:true,outlineNo:32,slot:"b15_vd",topic:"t4",hard:true,q:"Khi cần thiết kế một tấm áp phích (poster) quảng cáo khổ lớn hoặc một logo thương hiệu có thể in ở nhiều kích thước khác nhau mà vẫn giữ nguyên độ sắc nét, em nên ưu tiên sử dụng loại đồ họa nào sau đây?",options:["Đồ họa điểm ảnh vì dung lượng tệp luôn nhỏ gọn hơn.","Đồ họa vectơ vì hình ảnh co giãn linh hoạt theo công thức toán học mà không giảm chất lượng.","Đồ họa điểm ảnh vì chỉ loại đồ họa này mới hỗ trợ xuất ra tệp tin hình ảnh.","Đồ họa chụp màn hình vì thao tác thực hiện nhanh chóng nhất."],ans:1,exp:"Poster khổ lớn/logo đa kích thước cần đồ họa vectơ để không giảm độ sắc nét.",tip:"Ứng dụng thực tế của đồ họa vectơ."},
+  {id:"dc33",outline:true,outlineNo:33,slot:"b15_vd",topic:"t4",hard:false,q:"Trong phần mềm Inkscape, sự khác biệt cơ bản nhất về màu sắc giữa hai thành phần Fill (màu tô) và Stroke (màu vẽ) của một đối tượng hình khối là gì?",options:["Fill là màu của đường viền bao quanh đối tượng, còn Stroke là màu tô kín phần diện tích bên trong.","Fill là màu tô kín phần diện tích bên trong đối tượng, còn Stroke là màu của đường viền bao quanh đối tượng.","Fill chỉ áp dụng được cho văn bản, còn Stroke chỉ áp dụng được cho các hình đa giác.","Fill tạo ra hiệu ứng chuyển sắc, còn Stroke luôn là màu đơn sắc không thể thay đổi."],ans:1,exp:"Fill tô kín bên trong đối tượng; Stroke tô đường viền bao quanh đối tượng.",tip:"Fill = màu tô trong; Stroke = màu viền."},
+  {id:"dc34",outline:true,outlineNo:34,slot:"b15_vd",topic:"t4",hard:true,q:"Khi thiết kế một biểu tượng hình mặt trời trong Inkscape, muốn màu sắc ở tâm hình tròn chuyển dần từ màu vàng sang màu cam đậm ở viền ngoài, ta cần sử dụng chế độ tô màu nào sau đây trong hộp thoại Fill and Stroke?",options:["Flat color (Tô màu đồng nhất).","Linear gradient (Tô màu chuyển sắc tuyến tính).","Radial gradient (Tô màu chuyển sắc tỏa tròn).","No paint (Không tô màu)."],ans:2,exp:"Radial gradient tạo chuyển sắc tỏa tròn từ tâm ra viền ngoài.",tip:"Linear (tuyến tính) vs Radial (tỏa tròn)."},
+  {id:"dc35",outline:true,outlineNo:35,slot:"b15_vd",topic:"t4",hard:true,q:"Khi ta thực hiện phép hợp nhất (Union) trên hai hình tròn đang giao nhau một phần trong Inkscape, kết quả thu được sẽ có đặc điểm gì sau đây?",options:["Hai hình tròn bị xóa bỏ hoàn toàn phần giao nhau ở giữa.","Hai hình trộn gộp lại thành một đối tượng duy nhất, giữ nguyên đường bao ngoài cùng và sử dụng thuộc tính màu sắc của đối tượng nằm dưới cùng.","Chỉ giữ lại phần diện tích chung nơi hai hình tròn chồng lên nhau.","Tạo ra hai đối tượng tách rời nhưng tự động thay đổi kích thước bằng nhau."],ans:1,exp:"Phép Union gộp thành một hình duy nhất và lấy màu của đối tượng nằm dưới cùng.",tip:"4 phép Path: Union, Difference, Intersection, Exclusion."},
+  {id:"dc36",outline:true,outlineNo:36,slot:"b15_vd",topic:"t4",hard:false,q:"Tại sao khi thiết kế một chiếc cây hoặc một đám mây trên Inkscape, người dùng thường ưu tiên ghép nối các hình tròn, hình elip bằng các phép toán đối tượng (Union, Difference) thay vì vẽ tự do bằng chuột?",options:["Vì Inkscape không cho phép vẽ tự do bằng chuột.","Vì ghép từ các hình cơ bản giúp đối tượng có đường nét cân đối, mượt mà và dễ dàng tinh chỉnh chính xác hơn.","Vì các phép toán đối tượng giúp tự động tô màu cho hình vẽ mà không cần chọn bảng màu.","Vì vẽ tự do bằng chuột sẽ làm tệp lưu lại dưới dạng ảnh điểm ảnh (Bitmap)."],ans:1,exp:"Ghép hình học cơ bản giúp đường nét cân đối, mượt mà và dễ chỉnh sửa chính xác.",tip:"Kĩ thuật vẽ đám mây/chiếc cây bằng Union."},
+  {id:"dc37",outline:true,outlineNo:37,slot:"b15_vd",topic:"t4",hard:true,q:"Trong hộp thoại Fill and Stroke, nếu bạn kéo thanh trượt Opacity (Độ mờ đục) của một hình chữ nhật từ 100% xuống còn 30%, điều gì sẽ xảy ra với đối tượng đó?",options:["Hình chữ nhật sẽ thu nhỏ kích thước đi còn 70%.","Đường viền của hình chữ nhật sẽ dày lên gấp 3 lần.","Hình chữ nhật trở nên bán trong suốt, cho phép nhìn xuyên qua thấy các đối tượng nằm ở lớp phía dưới.","Hình chữ nhật tự động xoay nghiêng 30 độ so với trục ngang."],ans:2,exp:"Opacity điều chỉnh độ mờ đục; 30% làm hình mờ đi và thấy lớp phía dưới.",tip:"Opacity (0–100%)."},
+  {id:"dc45",outline:true,outlineNo:45,slot:"b15_vd",topic:"t4",hard:false,q:"Khi thiết kế tờ rơi (ví dụ tờ rơi Hội chợ) bằng phần mềm đồ họa Inkscape, nội dung nào sau đây thường cần được thể hiện rõ ràng?",options:["Mã nguồn của trang web.","Cấu hình máy tính in ấn.","Thời gian, địa điểm và thông tin khuyến mãi/sự kiện.","Lịch sử phát triển phần mềm."],ans:2,exp:"Tờ rơi sự kiện phải thể hiện nổi bật thời gian, địa điểm và thông tin khuyến mãi/sự kiện.",tip:"Nội dung chính của tờ rơi."},
+  {id:"ex25",outline:false,slot:"b15_vd",topic:"t4",hard:true,q:"Khi thiết kế tờ rơi xong, bạn muốn xuất riêng chiếc logo nằm ở góc tờ rơi thành tệp PNG trong suốt nền để đăng lên website (không dính phần chữ và nền xung quanh). Thiết lập đúng nhất là gì?",options:["Chọn logo → File → Export → Chọn vùng xuất Selection → Nhấn Export.","Không cần chọn gì → Chọn Page → Giảm độ phân giải xuống 10 DPI.","Lưu bằng File → Save → Gõ đuôi .jpg.","Xóa hết phần tờ rơi xung quanh rồi chụp ảnh màn hình."],ans:0,exp:"Chọn đúng đối tượng logo và dùng vùng xuất Selection sẽ xuất sát đúng logo giữ nền trong suốt PNG.",tip:"Vận dụng vùng xuất Selection để xuất tài nguyên đồ họa."},
+  {id:"ex26",outline:false,slot:"b15_vd",topic:"t4",hard:true,q:"Khi xuất một tấm áp phích (poster) thiết kế bằng Inkscape thành tệp PNG để đi in khổ lớn sắc nét thay vì chỉ xem trên màn hình web, thông số nào trong hộp thoại Export cần tăng lên?",options:["Tăng độ phân giải (DPI) khi xuất ảnh (ví dụ 300 DPI thay vì 96 DPI).","Giảm Opacity xuống 20%.","Giảm độ rộng ảnh (Width) xuống còn 50 pixel.","Xóa toàn bộ đường viền Stroke."],ans:0,exp:"Tăng DPI (mật độ điểm ảnh, chuẩn in thường 300 DPI) giúp ảnh PNG xuất ra đủ độ phân giải, in sắc nét.",tip:"Thiết lập độ phân giải (DPI) khi xuất tệp."},
+  {id:"ex27",outline:false,slot:"b15_vd",topic:"t4",hard:true,q:"Trong thiết kế poster, bạn vẽ một khung chữ nhật màu vàng làm nền sau nhưng nó lại che mất toàn bộ dòng chữ tiêu đề màu đỏ đã gõ trước đó. Cách xử lí nhanh nhất là gì?",options:["Chọn khung nền vàng và nhấn nút Lower (hạ xuống lớp dưới) trên thanh điều khiển thuộc tính.","Xóa dòng chữ rồi gõ lại hai lần.","Thu nhỏ toàn bộ poster còn 10%.","Đổi tệp từ .svg sang .png."],ans:0,exp:"Điều chỉnh thứ tự lớp (Raise/Lower/Lower to bottom) giúp đưa khung nền ra phía sau dòng chữ.",tip:"Quản lí thứ tự lớp đối tượng."},
+  {id:"ex28",outline:false,slot:"b15_vd",topic:"t4",hard:true,q:"Để vẽ hình mặt trăng lưỡi liềm sắc nét trong Inkscape bằng 2 hình tròn đặt chồng lệch nhau (hình B nằm trên hình A), bạn chọn cả hai hình rồi thực hiện lệnh nào?",options:["Path → Union.","Path → Difference.","Path → Intersection.","Object → Group."],ans:1,exp:"Difference lấy hình dưới (A) trừ đi phần bị hình trên (B) che phủ, tạo đúng hình trăng lưỡi liềm.",tip:"Ứng dụng phép Difference trong thiết kế thực tế."},
+  {id:"ex29",outline:false,slot:"b15_vd",topic:"t4",hard:true,q:"Bạn muốn tạo một dải màu chuyển từ xanh dương nhạt ở cạnh trái sang xanh đậm ở cạnh phải cho nền tiêu đề tờ rơi. Nên chọn chế độ tô nào trong thẻ Fill?",options:["Flat color.","Linear gradient.","Radial gradient.","No paint."],ans:1,exp:"Linear gradient tô chuyển sắc theo đường thẳng (tuyến tính) từ bên này sang bên kia.",tip:"Linear gradient (thẳng) vs Radial gradient (tỏa tròn)."},
+  {id:"ex30",outline:false,slot:"b15_vd",topic:"t4",hard:true,q:"Trong Inkscape, đặt hình vuông màu đỏ (trên) chồng một phần lên hình tròn màu vàng (dưới). Thực hiện lệnh Path → Intersection sẽ thu được kết quả nào?",options:["Chỉ giữ lại đúng phần diện tích chồng lấp ở giữa hai hình.","Giữ lại toàn bộ hai hình tách rời.","Chỉ giữ lại phần không chồng lấp.","Gộp hai hình thành một đường bao ngoài cùng."],ans:0,exp:"Intersection (Giao) chỉ giữ lại phần diện tích chung nơi hai hình chồng lên nhau.",tip:"Phân biệt Union / Difference / Intersection / Exclusion."},
+  {id:"ex31",outline:false,slot:"b15_vd",topic:"t4",hard:true,q:"Bạn muốn vẽ một đường kẻ phân cách nét đứt màu xám dày 2 px giữa hai phần nội dung trên tờ rơi. Bạn thao tác lần lượt tại hai thẻ nào trong hộp thoại Fill and Stroke?",options:["Thẻ Fill (để chỉnh màu nét) và thẻ Stroke style (để chỉnh độ dày).","Thẻ Stroke paint (chỉnh màu xám) và thẻ Stroke style (chỉnh độ dày 2 px và kiểu nét đứt Dashes).","Thẻ Fill (chỉnh kiểu nét đứt) và thẻ Text.","Thẻ Export và thẻ Layers."],ans:1,exp:"Stroke paint quản lí màu viền; Stroke style quản lí độ dày (Width) và kiểu nét đứt (Dashes).",tip:"Phân đúng chức năng 3 thẻ: Fill, Stroke paint, Stroke style."},
+  {id:"ex32",outline:false,slot:"b15_vd",topic:"t4",hard:true,q:"Trên một tấm banner quảng cáo, bạn đặt một hình chữ nhật màu đen đè lên một phần ảnh nền rồi kéo thanh Opacity xuống 40% để làm nền chữ trắng nổi bật hơn mà vẫn thấy mờ ảnh phía sau. Đây là ứng dụng của thuộc tính nào?",options:["Độ mờ đục (Opacity).","Cỡ chữ (Font size).","Số đỉnh (Corners).","Độ phân giải in (DPI)."],ans:0,exp:"Giảm Opacity giúp lớp phủ đen bán trong suốt, làm tăng độ tương phản cho chữ trắng phía trên.",tip:"Ứng dụng Opacity trong thiết kế thực tế."},
+  {id:"ex33",outline:false,slot:"b15_vd",topic:"t4",hard:true,q:"Đặt hai hình tròn A và B giao nhau một phần. Muốn khoét rỗng phần chồng lấp ở giữa và CHỈ giữ lại hai phần hình trăng hai bên, ta chọn phép toán nào?",options:["Union.","Difference.","Intersection.","Exclusion (Hiệu đối xứng)."],ans:3,exp:"Exclusion (Hiệu đối xứng) loại bỏ phần chồng lấp và giữ lại các phần không giao nhau.",tip:"Exclusion = bỏ phần giao nhau ở giữa."},
+  {id:"ex34",outline:false,slot:"b15_vd",topic:"t4",hard:true,q:"Để vẽ một ngôi sao 5 cánh trang trí cho tấm thiệp trong Inkscape và có viền dày màu vàng, cần thiết lập thông số nào trên thanh điều khiển thuộc tính công cụ hình sao?",options:["Corners = 5.","Corners = 10.","Corners = 2.","Opacity = 5."],ans:0,exp:"Số cánh của ngôi sao được đặt bởi thông số Corners (5 cánh → Corners = 5).",tip:"Bẫy hay gặp: Corners = 5 cho sao 5 cánh."},
+  {id:"ex35",outline:false,slot:"b15_vd",topic:"t4",hard:true,q:"Bạn muốn xuất toàn bộ tờ rơi đã thiết kế khớp vừa khít tờ giấy A4 (đã đặt kích thước trang A4 trong Document Properties) và bỏ qua các hình nháp để bên ngoài lề giấy. Vùng xuất nào phải chọn?",options:["Page.","Document.","Selection.","Custom random."],ans:0,exp:"Page chỉ xuất đúng nội dung nằm trong khung trang A4, loại bỏ mọi hình nháp bên ngoài.",tip:"Page loại bỏ hình nháp nằm ngoài khung trang."},
+
+  // ===== C9, C10: BÀI 19 - BIẾT (14 câu: 3 dc + 11 ex) =====
+  {id:"dc55",outline:true,outlineNo:55,slot:"b19_b",topic:"t5",hard:false,q:"Trong NNLT Python, biểu thức điều kiện trong câu lệnh rẽ nhánh if trả về giá trị thuộc kiểu dữ liệu nào sau đây?",options:["Kiểu số nguyên (int).","Kiểu số thực (float).","Kiểu logic (bool).","Kiểu xâu ký tự (str)."],ans:2,exp:"Biểu thức điều kiện trả về giá trị kiểu bool (True hoặc False).",tip:"Kiểu dữ liệu logic bool."},
+  {id:"dc56",outline:true,outlineNo:56,slot:"b19_b",topic:"t5",hard:false,q:"Ký hiệu nào sau đây được dùng để thực hiện phép so sánh không bằng trong câu lệnh if của Python?",options:["=","==","!=","<>"],ans:2,exp:"Python dùng != để so sánh khác nhau (không bằng).",tip:"6 phép so sánh Python."},
+  {id:"dc59",outline:true,outlineNo:59,slot:"b19_b",topic:"t5",hard:false,q:"Trong ngôn ngữ lập trình Python, các phép toán logic cơ bản nào sau đây dùng để kết hợp nhiều biểu thức điều kiện trong câu lệnh if?",options:["and, or, not.","&&, ||, !","va, hoac, phu_dinh.","+, -, *"],ans:0,exp:"Python dùng từ khóa and, or, not viết thường.",tip:"Phép toán logic Python."},
+  {id:"ex36",outline:false,slot:"b19_b",topic:"t5",hard:false,q:"Kiểu dữ liệu logic (bool) trong Python chỉ gồm hai giá trị nào sau đây?",options:["0 và \"0\".","True và False.","true và false (viết thường toàn bộ).","YES và NO."],ans:1,exp:"Hai giá trị logic chuẩn trong Python phải viết hoa chữ cái đầu: True và False.",tip:"Phân biệt chữ hoa đầu True/False trong Python."},
+  {id:"ex37",outline:false,slot:"b19_b",topic:"t5",hard:true,q:"Với phép toán logic and (VÀ), biểu thức A and B chỉ trả về True khi nào?",options:["Khi cả A và B đều có giá trị True.","Khi ít nhất một trong hai biểu thức True.","Khi cả A và B đều False.","Khi A khác B."],ans:0,exp:"Phép and chỉ cho True khi tất cả toán hạng đều True.",tip:"Bảng chân trị phép and."},
+  {id:"ex38",outline:false,slot:"b19_b",topic:"t5",hard:true,q:"Với phép toán logic or (HOẶC), biểu thức A or B trả về False khi nào?",options:["Khi cả A và B đều có giá trị False.","Khi ít nhất một trong hai biểu thức False.","Khi cả A và B đều True.","Khi A là True và B là False."],ans:0,exp:"Phép or chỉ trả về False khi tất cả các biểu thức thành phần đều False.",tip:"Bảng chân trị phép or."},
+  {id:"ex39",outline:false,slot:"b19_b",topic:"t5",hard:true,q:"Giá trị của biểu thức logic not (10 > 5) trong Python là gì?",options:["True","False","5","Lỗi cú pháp."],ans:1,exp:"10 > 5 là True; phép phủ định not True cho kết quả False.",tip:"Phép phủ định not đảo ngược giá trị bool."},
+  {id:"ex40",outline:false,slot:"b19_b",topic:"t5",hard:true,q:"Trong Python, phép toán so sánh 'BẰNG' hai giá trị với nhau sử dụng kí hiệu nào?",options:["=","==","===",":="],ans:1,exp:"Python dùng hai dấu bằng == để so sánh bằng; dấu = đơn là phép gán.",tip:"Phân biệt = (gán) và == (so sánh bằng)."},
+  {id:"ex41",outline:false,slot:"b19_b",topic:"t5",hard:true,q:"Giá trị của biểu thức (4 < 7) and (6 != 6) là gì?",options:["True","False","6","Error"],ans:1,exp:"4 < 7 là True; 6 != 6 là False. True and False → False.",tip:"Đánh giá từng vế trước rồi mới kết hợp logic."},
+  {id:"ex42",outline:false,slot:"b19_b",topic:"t5",hard:true,q:"Giá trị của biểu thức (10 <= 5) or (3 == 3) là gì?",options:["True","False","10","3"],ans:0,exp:"10 <= 5 là False; 3 == 3 là True. False or True → True.",tip:"Với or chỉ cần 1 vế True."},
+  {id:"ex43",outline:false,slot:"b19_b",topic:"t5",hard:false,q:"Biểu thức nào sau đây kiểm tra đúng điều kiện số nguyên n chia hết cho 2?",options:["n / 2 == 0","n % 2 == 0","n // 2 == 0","n % 2 != 0"],ans:1,exp:"Chia lấy phần dư bằng 0 (n % 2 == 0) nghĩa là n chia hết cho 2.",tip:"Dùng phép chia dư % để kiểm tra tính chia hết."},
+  {id:"ex44",outline:false,slot:"b19_b",topic:"t5",hard:true,q:"Biểu thức logic nào diễn đạt đúng điều kiện \"x nằm trong đoạn từ 0 đến 10 (bao gồm cả 0 và 10)\" trong Python?",options:["x >= 0 and x <= 10","x > 0 or x < 10","x >= 0 or x <= 10","x != 0 and x != 10"],ans:0,exp:"Cần thỏa mãn đồng thời cả x >= 0 VÀ x <= 10 (dùng and).",tip:"Phân biệt and/or trong điều kiện khoảng."},
+  {id:"ex45",outline:false,slot:"b19_b",topic:"t5",hard:true,q:"Phát biểu nào sau đây SAI khi nói về 3 phép toán logic trong Python?",options:["not có mức ưu tiên cao hơn and và or.","and, or, not phải được viết bằng chữ thường.","Biểu thức logic chỉ trả về kiểu int là 1 hoặc 2.","and, or, not dùng kết hợp nhiều biểu thức điều kiện."],ans:2,exp:"Biểu thức logic trong Python trả về giá trị kiểu bool (True/False), không phải số 1 hoặc 2.",tip:"Kiểu trả về của biểu thức logic là bool."},
+  {id:"ex46",outline:false,slot:"b19_b",topic:"t5",hard:true,q:"Cho x = 5. Giá trị của biểu thức x != 5 or not (x > 10) là gì?",options:["True","False","5","Lỗi cú pháp."],ans:0,exp:"x != 5 là False; x > 10 là False → not False là True → False or True = True.",tip:"Ưu tiên not trước or."},
+
+  // ===== C11, C12: BÀI 19 - HIỂU (16 câu: 3 dc + 13 ex) =====
+  {id:"dc57",outline:true,outlineNo:57,slot:"b19_h",topic:"t5",hard:true,q:"Cho đoạn chương trình Python sau. Khi chạy đoạn chương trình trên, màn hình sẽ hiển thị kết quả nào sau đây?",code:"a = 8\nb = 12\nif a > 5 and b < 10:\n    print(\"Đạt\")\nelse:\n    print(\"Chưa đạt\")",options:["Báo lỗi cú pháp.","Chưa đạt.","Không in ra gì cả.","Đạt."],ans:1,exp:"8 > 5 (True) and 12 < 10 (False) → False → nhánh else in 'Chưa đạt'.",tip:"Đánh giá biểu thức logic and/or/not."},
+  {id:"dc58",outline:true,outlineNo:58,slot:"b19_h",topic:"t5",hard:true,q:"Trong Python, quy tắc viết khối lệnh bên trong cấu trúc if và else có đặc điểm bắt buộc nào sau đây?",options:["Các câu lệnh thuộc cùng một khối lệnh phải được đặt trong cặp dấu ngoặc nhọn { }.","Mỗi câu lệnh bên trong khối if bắt buộc phải kết thúc bằng dấu chấm phẩy ;.","Các câu lệnh bên trong khối if phải viết sát lề trái giống hệt từ khóa if.","Cuối dòng lệnh if <điều kiện> và else phải có dấu hai chấm :, và các câu lệnh bên trong khối phải viết lùi vào thẳng hàng nhau (thường là 4 dấu cách hoặc 1 phím Tab)."],ans:3,exp:"Python dùng dấu hai chấm : và độ thụt lề thống nhất để xác định khối lệnh.",tip:"Quy tắc dấu : và thụt lề trong if-else."},
+  {id:"dc60",outline:true,outlineNo:60,slot:"b19_h",topic:"t5",hard:true,q:"Bạn Lan viết đoạn chương trình Python kiểm tra nhiệt độ phòng như sau. Khi chạy thử, chương trình báo lỗi cú pháp (SyntaxError). Nguyên nhân nào sau đây gây ra lỗi trên?",code:"nhiet_do = 32\nif nhiet_do > 30\n    print(\"Bật điều hòa\")",options:["Thiếu dấu hai chấm : ở cuối dòng lệnh if nhiet_do > 30.","Tên biến nhiet_do không được phép chứa dấu gạch dưới _.","Phép so sánh lớn hơn > không được dùng trong câu lệnh if.","Giá trị 32 phải đặt trong dấu nháy kép \"32\"."],ans:0,exp:"Cuối dòng điều kiện if bắt buộc phải có dấu hai chấm :.",tip:"Tìm lỗi SyntaxError trong câu lệnh if."},
+  {id:"ex47",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Đoạn lệnh Python sau bị lỗi cú pháp (SyntaxError). Nguyên nhân chính xác là gì?",code:"x = 10\nif x = 10:\n    print(\"Bằng 10\")",options:["Dùng phép gán = thay vì phép so sánh bằng == trong điều kiện if.","Biến x không được đặt giá trị bằng 10.","Thiếu dấu chấm phẩy cuối dòng print.","Phải viết hoa từ khóa IF."],ans:0,exp:"Trong điều kiện if phải dùng == để so sánh bằng; dấu = là phép gán không đặt làm điều kiện.",tip:"Phân biệt = (gán) và == (so sánh) trong if."},
+  {id:"ex48",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Khi chạy đoạn lệnh Python sau, trình dịch báo lỗi IndentationError. Nguyên nhân do đâu?",code:"diem = 9\nif diem >= 8:\nprint(\"Giỏi\")",options:["Thiếu dấu ngoặc kép quanh số 8.","Câu lệnh print(\"Giỏi\") không được viết thụt lề vào bên trong khối if.","Không được dùng dấu >= trong Python.","Tên biến diem phải viết hoa."],ans:1,exp:"Các câu lệnh thuộc khối if bắt buộc phải thụt lề (thường 4 dấu cách hoặc 1 Tab).",tip:"Quy tắc thụt lề khối lệnh Python."},
+  {id:"ex49",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Đoạn mã sau in ra kết quả gì trên màn hình?",code:"x = 7\nif x > 10:\n    print(\"A\")\nprint(\"B\")",options:["A","B","AB","Không in ra gì."],ans:1,exp:"x > 10 (7 > 10) là False nên bỏ qua print('A'). Lệnh print('B') viết sát lề trái (ngoài khối if) nên luôn được thực thi và in 'B'.",tip:"Chú ý vị trí thụt lề xác định lệnh thuộc hay ngoài khối if."},
+  {id:"ex50",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Đoạn mã sau in ra kết quả gì trên màn hình?",code:"x = 7\nif x > 10:\n    print(\"A\")\n    print(\"B\")",options:["A","B","AB","Không in ra gì."],ans:3,exp:"Cả hai lệnh print đều thụt lề thuộc khối if. Vì 7 > 10 là False nên không có lệnh nào chạy.",tip:"So sánh với trường hợp print('B') nằm ngoài khối if."},
+  {id:"ex51",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Câu lệnh if nào sau đây viết ĐÚNG cú pháp trong Python?",options:["if (a > 0 && b > 0):","if a > 0 and b > 0:","if a > 0 and b > 0;","if a > 0 va b > 0:"],ans:1,exp:"Python dùng từ khóa and viết thường và kết thúc dòng điều kiện bằng dấu hai chấm (:).",tip:"Cú pháp điều kiện if chuẩn Python."},
+  {id:"ex52",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Tìm lỗi sai trong đoạn chương trình Python sau:",code:"a = 5\nif a > 0:\n    print(\"Dương\")\nelse\n    print(\"Không dương\")",options:["Thiếu dấu hai chấm : ngay sau từ khóa else.","Không được dùng else sau if.","Phải bỏ dấu : ở dòng if a > 0:.","Thiếu dấu chấm phẩy sau print(\"Dương\")."],ans:0,exp:"Cả dòng if <điều kiện>: lẫn dòng else: đều bắt buộc phải có dấu hai chấm ở cuối.",tip:"Đừng quên dấu : sau else."},
+  {id:"ex53",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Cho đoạn chương trình sau. Màn hình in ra gì?",code:"n = 15\nif n % 3 == 0 and n % 5 == 0:\n    print(\"Chia hết\")\nelse:\n    print(\"Không\")",options:["Chia hết","Không","15","Báo lỗi cú pháp."],ans:0,exp:"15 % 3 == 0 (True) và 15 % 5 == 0 (True) → True and True = True → in 'Chia hết'.",tip:"Kiểm tra chia hết đồng thời bằng % và and."},
+  {id:"ex54",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Cho đoạn chương trình sau. Kết quả in ra màn hình là gì?",code:"x = 4\nif x % 2 == 0:\n    print(\"Chẵn\")\nelse:\n    print(\"Lẻ\")",options:["Chẵn","Lẻ","0","Báo lỗi."],ans:0,exp:"4 % 2 = 0 nên điều kiện đúng → in 'Chẵn'.",tip:"Nhận diện cấu trúc kiểm tra chẵn/lẻ."},
+  {id:"ex55",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Đoạn lệnh Python sau in ra kết quả gì?",code:"a = 5\nb = 10\nif not (a > b):\n    print(\"OK\")\nelse:\n    print(\"NO\")",options:["OK","NO","True","False"],ans:0,exp:"a > b (5 > 10) là False → not False là True → in 'OK'.",tip:"Xử lí cẩn thận phép phủ định not trong if."},
+  {id:"ex56",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Đoạn lệnh sau gặp lỗi ở dòng nào?",code:"x = 3\nif x != 3 or x + 1 == 4:\n    print(\"Đúng\")\nelse:\n    print(\"Sai\")",options:["Báo lỗi ở dòng if vì không được dùng !=.","Báo lỗi ở dòng print vì thiếu chấm phẩy.","Không có lỗi, chương trình in ra 'Đúng'.","Không có lỗi, chương trình in ra 'Sai'."],ans:2,exp:"Cú pháp hoàn toàn đúng. x != 3 (False) or x + 1 == 4 (True) → True → in 'Đúng'.",tip:"Đừng vội chọn báo lỗi khi chưa kiểm tra kỹ cú pháp."},
+  {id:"ex57",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Tại sao đoạn chương trình Python sau bị lỗi khi người dùng chạy thử?",code:"tuoi = 16\nif tuoi >= 15:\n    print(\"Đủ tuổi\")\n      print(\"Học lớp 10\")",options:["Hai lệnh print trong cùng khối if không được thụt lề thẳng hàng nhau (IndentationError).","Không được phép có 2 lệnh print trong cùng một khối if.","Dấu >= phải viết là =>.","Số 15 phải đặt trong dấu nháy kép."],ans:0,exp:"Các câu lệnh trong cùng một khối if bắt buộc phải thụt lề bằng nhau, thẳng hàng dọc.",tip:"Mọi lệnh cùng khối phải thẳng hàng lề trái."},
+  {id:"ex58",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Đoạn chương trình kiểm tra mật khẩu sau in ra gì?",code:"mk = \"1234\"\nif mk == \"1234\":\n    print(\"Mở khóa\")\nelse:\n    print(\"Sai\")",options:["Mở khóa","Sai","1234","Báo lỗi TypeError."],ans:0,exp:"mk mang chuỗi '1234' khớp đúng với '1234' nên điều kiện True → in 'Mở khóa'.",tip:"So sánh xâu kí tự bằng ==."},
+  {id:"ex59",outline:false,slot:"b19_h",topic:"t5",hard:true,q:"Cho đoạn chương trình rẽ nhánh lồng nhau (if…elif…else). Kết quả in ra là gì?",code:"d = 6.5\nif d >= 8:\n    print(\"Giỏi\")\nelif d >= 6.5:\n    print(\"Khá\")\nelse:\n    print(\"Trung bình\")",options:["Giỏi","Khá","Trung bình","Báo lỗi cú pháp."],ans:1,exp:"6.5 >= 8 là False; sang elif 6.5 >= 6.5 là True → in 'Khá'.",tip:"Kiểm tra nhánh tuần tự từ trên xuống dưới."},
+
+  // ===== EXTRA: BÀI 16–18 (9 câu đề cương dc46..dc54 + 3 câu mở rộng = 12 câu) =====
+  {id:"dc46",outline:true,outlineNo:46,slot:"extra",topic:"t5",hard:false,q:"Ngôn ngữ lập trình bậc cao có đặc điểm nổi bật nào sau đây?",options:["Các câu lệnh được viết hoàn toàn bằng dãy bit 0 và 1 để máy tính thực hiện trực tiếp.","Có cú pháp gần gũi với ngôn ngữ tự nhiên của con người, giúp việc viết và đọc hiểu chương trình dễ dàng hơn.","Chỉ chạy được duy nhất trên một loại bộ vi xử lí cố định của một hãng sản xuất.","Không cần sử dụng chương trình dịch mà phần cứng tự hiểu và thực thi ngay lập tức."],ans:1,exp:"Ngôn ngữ bậc cao gần ngôn ngữ tự nhiên, dễ viết và dễ đọc hiểu.",tip:"Đặc điểm ngôn ngữ lập trình bậc cao."},
+  {id:"dc47",outline:true,outlineNo:47,slot:"extra",topic:"t5",hard:false,q:"Trong môi trường lập trình Python, chế độ nào sau đây cho phép người dùng gõ từng câu lệnh và nhận ngay kết quả trả về sau khi nhấn phím Enter?",options:["Chế độ soạn thảo.","Chế độ gõ lệnh trực tiếp.","Chế độ trình chiếu.","Chế độ gỡ lỗi."],ans:1,exp:"Chế độ gõ lệnh trực tiếp (Python Shell với dấu nhắc >>>) trả kết quả ngay khi nhấn Enter.",tip:"Phân biệt chế độ trực tiếp và chế độ soạn thảo."},
+  {id:"dc48",outline:true,outlineNo:48,slot:"extra",topic:"t5",hard:false,q:"Lệnh nào sau đây trong Python được dùng để in dòng chữ \"Xin chao Python\" ra màn hình?",options:["echo(\"Xin chao Python\")","printf(\"Xin chao Python\")","print(\"Xin chao Python\")","write(\"Xin chao Python\")"],ans:2,exp:"Python dùng hàm print() viết thường để xuất dữ liệu ra màn hình.",tip:"Cú pháp lệnh print()."},
+  {id:"dc49",outline:true,outlineNo:49,slot:"extra",topic:"t5",hard:false,q:"Nhóm ký hiệu nào sau đây liệt kê đầy đủ và chính xác 7 phép toán số học cơ bản trong ngôn ngữ lập trình Python?",options:["+, -, x, :, div, mod, ^","+, -, *, /, //, %, **","+, -, *, /, \\, %, ^","+, -, *, /, div, mod, **"],ans:1,exp:"7 phép toán số học của Python là: +, -, *, /, //, %, **.",tip:"Nhớ bảng phép toán số học Python."},
+  {id:"dc50",outline:true,outlineNo:50,slot:"extra",topic:"t5",hard:false,q:"Quy tắc đặt tên biến nào sau đây là đúng trong ngôn ngữ lập trình Python?",options:["Tên biến được phép bắt đầu bằng một chữ số (ví dụ: 10a).","Tên biến có thể chứa dấu cách (khoảng trắng) ở giữa các từ (ví dụ: diem toan).","Tên biến chỉ được chứa các chữ cái, chữ số và dấu gạch dưới (_), không bắt đầu bằng chữ số và không trùng với từ khóa.","Tên biến được phép đặt trùng với các từ khóa của Python như if, for, while, print."],ans:2,exp:"Tên biến hợp lệ chỉ gồm chữ cái, chữ số, dấu gạch dưới _, không bắt đầu bằng chữ số và không trùng từ khóa.",tip:"Quy tắc đặt tên biến Python."},
+  {id:"dc51",outline:true,outlineNo:51,slot:"extra",topic:"t5",hard:true,q:"Cho đoạn lệnh Python sau. Sau khi thực hiện xong đoạn lệnh trên, giá trị của hai biến x và y lần lượt là bao nhiêu?",code:"x = 10\ny = 20\nx = x + y\ny = x - y",options:["x = 30, y = 10","x = 10, y = 20","x = 30, y = 20","x = 20, y = 10"],ans:0,exp:"x nhận 10 + 20 = 30; sau đó y nhận 30 - 20 = 10.",tip:"Lần vết giá trị biến tuần tự."},
+  {id:"dc52",outline:true,outlineNo:52,slot:"extra",topic:"t5",hard:false,q:"Trong ngôn ngữ lập trình Python, cú pháp của câu lệnh nào sau đây dùng để gán giá trị cho một biến?",options:["<giá trị> = <tên biến>","<tên biến> = <giá trị>","<tên biến> == <giá trị>","<tên biến> := <giá trị>"],ans:1,exp:"Cú pháp gán trong Python là <tên biến> = <giá trị>.",tip:"Phân biệt = (gán) và == (so sánh)."},
+  {id:"dc53",outline:true,outlineNo:53,slot:"extra",topic:"t5",hard:true,q:"Giá trị do lệnh input() trả về luôn thuộc kiểu dữ liệu mặc định nào sau đây?",options:["Kiểu số nguyên (int).","Kiểu số thực (float).","Kiểu xâu ký tự (str).","Kiểu logic (bool)."],ans:2,exp:"input() luôn trả về kiểu xâu ký tự (str) dù người dùng nhập số hay chữ.",tip:"Phải ép kiểu int()/float() khi tính toán."},
+  {id:"dc54",outline:true,outlineNo:54,slot:"extra",topic:"t5",hard:false,q:"Hàm type(x) trong Python được sử dụng với mục đích nào sau đây?",options:["Thay đổi giá trị của biến x thành một số mới.","Kiểm tra và trả về kiểu dữ liệu hiện tại của biến x.","Nhập giá trị cho biến x từ bàn phím.","Tính độ dài của biến x."],ans:1,exp:"type(x) trả về kiểu dữ liệu hiện hành của x.",tip:"type(15.0) là float."},
+  {id:"ex60",outline:false,slot:"extra",topic:"t5",hard:true,q:"Cho x = 7, y = 2. Giá trị của biểu thức (x // y) ** 3 - (x % y) * 4 là bao nhiêu?",options:["23","38.875","27","19"],ans:0,exp:"3**3 - 1*4 = 27 - 4 = 23.",tip:"Phân biệt //, %, **."},
+  {id:"ex61",outline:false,slot:"extra",topic:"t5",hard:true,q:"Cho x = 7, y = 2, s = \"Tin\". Biểu thức nào sau đây báo lỗi TypeError?",options:["s * (y - 1) + s","\"10\" + s * y","(s * 2) * (y / 3)","s + str(x // y)"],ans:2,exp:"y / 3 là kiểu float; không nhân trực tiếp str với float.",tip:"Xâu chỉ nhân được với số nguyên int."},
+  {id:"ex62",outline:false,slot:"extra",topic:"t5",hard:true,q:"Nếu chạy đoạn lệnh x = input(\"x=\"); y = input(\"y=\"); print(x + y) và nhập lần lượt 12, 8 thì màn hình in ra gì?",options:["20","128","12 8","Báo lỗi TypeError."],ans:1,exp:"input() trả về str nên dấu + nối hai xâu '12' + '8' = '128'.",tip:"Luôn ép kiểu int()/float() trước khi cộng."}
+];
+
+/* =========================================================================
+   2. NGÂN HÀNG CÂU HỎI PHẦN II: 30 CÂU ĐÚNG/SAI (BÁM SÁT MA TRẬN 2026–2027)
+      - tfSlot = "b12" → Câu 1 (Bài 12): 8 câu (3 dc + 5 ex)
+      - tfSlot = "b14" → Câu 2 (Bài 14): 8 câu (3 dc + 5 ex)
+      - tfSlot = "b16" → Câu 3 (Bài 16): 7 câu (3 dc + 4 ex)
+      - tfSlot = "b18" → Câu 4 (Bài 18): 7 câu (3 dc + 4 ex)
+      Tổng = 30 câu (120 ý); đúng 12 câu outline:true (tf_dc01..tf_dc12).
+   ========================================================================= */
+const BANK_TF = [
+  // ===== CÂU 1 Đ/S: BÀI 12 - PHẦN MỀM THIẾT KẾ ĐỒ HỌA (8 câu: 3 dc + 5 ex) =====
+  {id:"tf_dc01",outline:true,outlineNo:1,tfSlot:"b12",topic:"t4",stem:"Câu lạc bộ Truyền thông của trường THPT muốn thiết kế một biểu trưng (logo) chính thức để sử dụng đồng bộ trên ảnh đại diện fanpage, in lên áo đồng phục và căng trên phông nền (backdrop) sân khấu lớn. Bạn Minh – trưởng ban thiết kế – đề xuất thực hiện bằng Inkscape. Xét các nhận định sau:",items:[
+    {k:"a",text:"Inkscape là phần mềm thiết kế đồ họa vectơ hoàn toàn miễn phí và có mã nguồn mở.",ans:true,exp:"Đúng. Inkscape miễn phí và mã nguồn mở."},
+    {k:"b",text:"Các sản phẩm thiết kế trong Inkscape được lưu mặc định dưới định dạng tệp tin có phần mở rộng là .svg.",ans:true,exp:"Đúng. Định dạng lưu mặc định là .svg."},
+    {k:"c",text:"Việc chọn Inkscape giúp logo của câu lạc bộ có thể phóng to để in lên phông nền sân khấu mà không bị vỡ nét hay mờ nhòe như ảnh chụp thông thường.",ans:true,exp:"Đúng. Đồ họa vectơ co giãn theo công thức toán học nên không vỡ nét."},
+    {k:"d",text:"Nếu câu lạc bộ muốn chỉnh sửa chi tiết màu da và xóa mụn trên ảnh chân dung chụp bằng máy ảnh kỹ thuật số, Minh vẫn nên dùng Inkscape vì đây là công cụ tối ưu nhất cho ảnh điểm ảnh.",ans:false,exp:"Sai. Chỉnh sửa ảnh chụp (Bitmap) cần Photoshop hoặc GIMP."}
+  ],tip:"Phân biệt Vector (Inkscape) và Bitmap (Photoshop/GIMP)."},
+  {id:"tf_dc02",outline:true,outlineNo:2,tfSlot:"b12",topic:"t4",stem:"Trong tiết thực hành Tin học 10, cô giáo giao nhiệm vụ cho nhóm của Lan vẽ một bức tranh cổ động về chủ đề \"Bảo vệ môi trường\" trên phần mềm Inkscape. Đánh giá các phát biểu sau của Lan:",items:[
+    {k:"a",text:"Vùng làm việc chính ở giữa màn hình, nơi chứa các đối tượng sẽ hiển thị khi xuất bản sản phẩm, được gọi là trang vẽ (Canvas/Page).",ans:true,exp:"Đúng. Canvas/Page là vùng làm việc chính."},
+    {k:"b",text:"Trong Inkscape, hộp công cụ (Toolbox) chứa các biểu tượng giúp người dùng vẽ các hình cơ bản như hình chữ nhật, hình tròn, hình đa giác và hình sao.",ans:true,exp:"Đúng. Toolbox nằm bên trái chứa các công cụ vẽ cơ bản."},
+    {k:"c",text:"Khi vẽ một hình chữ nhật trên Inkscape, nếu Lan muốn hình đó biến thành hình vuông, bạn ấy chỉ cần giữ thêm phím Alt trong lúc kéo chuột.",ans:false,exp:"Sai. Phải giữ phím Ctrl (không phải Alt)."},
+    {k:"d",text:"Sau khi vẽ xong hai hình tròn chồng lên nhau, Lan nhận thấy hình vẽ sau che khuất mất hình vẽ trước; để khắc phục, bạn ấy có thể sử dụng các nút lệnh thay đổi thứ tự lớp (nâng lên/hạ xuống) trên thanh điều khiển thuộc tính.",ans:true,exp:"Đúng. Dùng Raise/Lower trên thanh thuộc tính."}
+  ],tip:"Nhớ phím tắt tạo hình vuông/tròn đều: giữ phím Ctrl."},
+  {id:"tf_dc03",outline:true,outlineNo:3,tfSlot:"b12",topic:"t4",stem:"Anh Nam mở một cửa hàng kinh doanh cà phê và tự thiết kế bộ nhận diện thương hiệu gồm thực đơn (menu) và biển quảng cáo ngoài trời. Trong quá trình tìm hiểu sự khác biệt giữa đồ họa điểm ảnh (Bitmap) và đồ họa vectơ (Vector), anh Nam đưa ra các nhận xét sau:",items:[
+    {k:"a",text:"Đồ họa điểm ảnh (Bitmap) được cấu tạo từ hàng triệu điểm ảnh nhỏ (pixel) sắp xếp theo dạng lưới.",ans:true,exp:"Đúng. Bitmap cấu tạo từ lưới pixel."},
+    {k:"b",text:"Tệp ảnh đồ họa vectơ thường có dung lượng lưu trữ lớn hơn rất nhiều so với tệp ảnh điểm ảnh có cùng kích thước hiển thị.",ans:false,exp:"Sai. Tệp vectơ lưu công thức nên thường nhẹ hơn rất nhiều."},
+    {k:"c",text:"Nếu anh Nam muốn xuất tệp thiết kế từ Inkscape sang định dạng ảnh thông dụng (.png) để gửi nhanh qua tin nhắn điện thoại cho khách hàng xem trước, anh ấy cần sử dụng chức năng Export PNG Image (Xuất ảnh PNG).",ans:true,exp:"Đúng. Dùng lệnh Export để xuất .png."},
+    {k:"d",text:"Để vẽ một ngôi sao 5 cánh trang trí cho biển hiệu, anh Nam chọn công cụ vẽ đa giác/hình sao trong Inkscape và thiết lập thông số Corners (Số đỉnh) bằng 10.",ans:false,exp:"Sai. Ngôi sao 5 cánh thiết lập Corners = 5."}
+  ],tip:"Corners = 5 cho ngôi sao 5 cánh; Bitmap nặng hơn Vector."},
+  {id:"tf_ex13",outline:false,tfSlot:"b12",topic:"t4",stem:"Nhóm bạn Trang sử dụng Inkscape để vẽ áp phích tuyên truyền bảo vệ rừng. Đánh giá các nhận định về giao diện và thao tác với hình cơ bản:",items:[
+    {k:"a",text:"Thanh điều khiển thuộc tính (Tool Controls Bar) thay đổi linh hoạt các tùy chọn hiển thị tùy theo công cụ đang được chọn trong Toolbox.",ans:true,exp:"Đúng. Mỗi công cụ có thanh tùy chỉnh thuộc tính riêng."},
+    {k:"b",text:"Sản phẩm thiết kế bằng Inkscape phải trả phí bản quyền hằng tháng mới được phép lưu tệp .svg.",ans:false,exp:"Sai. Inkscape hoàn toàn miễn phí và mã nguồn mở."},
+    {k:"c",text:"Để vẽ một hình tròn hoàn hảo bằng công cụ elip trong Inkscape, người dùng giữ phím Ctrl trong khi kéo chuột.",ans:true,exp:"Đúng. Giữ Ctrl khóa tỉ lệ ngang/dọc bằng nhau."},
+    {k:"d",text:"Khi một hình chữ nhật nền mới vẽ che khuất các đám mây đã vẽ trước đó, bạn có thể chọn hình nền rồi bấm nút Lower to Bottom để đưa nền xuống dưới cùng.",ans:true,exp:"Đúng. Nút sắp xếp lớp giải quyết ngay vấn đề che khuất."}
+  ],tip:"Thành phần giao diện, phím Ctrl và sắp xếp lớp đối tượng."},
+  {id:"tf_ex14",outline:false,tfSlot:"b12",topic:"t4",stem:"Một cửa hàng thời trang cần làm đồng thời hai việc: (1) thiết kế logo in trên túi giấy nhiều kích cỡ và (2) xóa vật thể thừa trên ảnh mẫu chụp ngoài trời. Đánh giá các nhận định sau:",items:[
+    {k:"a",text:"Hộp công cụ (Toolbox) trong Inkscape chứa các công cụ vẽ hình khối cơ bản, bút vẽ đường và công cụ văn bản.",ans:true,exp:"Đúng. Chức năng chuẩn của Toolbox."},
+    {k:"b",text:"Định dạng tệp mặc định khi nhấn Save trong Inkscape là .jpg để dễ gửi in ấn.",ans:false,exp:"Sai. Mặc định lưu trong Inkscape là .svg."},
+    {k:"c",text:"Ảnh vectơ được xác định bằng công thức toán học nên không bị vỡ hạt, răng cưa khi phóng to so với ảnh điểm ảnh (Bitmap).",ans:true,exp:"Đúng. Khác biệt cốt lõi giữa Vector và Bitmap."},
+    {k:"d",text:"Cửa hàng nên dùng Inkscape để vẽ logo (việc 1) và dùng phần mềm xử lí ảnh điểm ảnh như GIMP/Photoshop để chỉnh ảnh chụp mẫu (việc 2).",ans:true,exp:"Đúng. Lựa chọn đúng công cụ theo từng mục đích thực tế."}
+  ],tip:"Phân loại phần mềm đồ họa phù hợp mục đích thực tế."},
+  {id:"tf_ex15",outline:false,tfSlot:"b12",topic:"t4",stem:"Trong bài thực hành vẽ lá cờ Tổ quốc bằng Inkscape, bạn Đức thao tác với các công cụ vẽ hình chữ nhật và ngôi sao 5 cánh. Xét các nhận định sau:",items:[
+    {k:"a",text:"Bảng màu (Color Palette) nằm ở phía dưới màn hình giúp chọn nhanh màu tô (Fill) bằng nhấp chuột trái.",ans:true,exp:"Đúng. Nhấp chuột trái chọn Fill, giữ Shift + nhấp chọn Stroke."},
+    {k:"b",text:"Phần mềm Inkscape là phần mềm thương mại độc quyền của hãng Adobe.",ans:false,exp:"Sai. Inkscape là phần mềm mã nguồn mở miễn phí."},
+    {k:"c",text:"Để vẽ ngôi sao 5 cánh trên lá cờ bằng công cụ hình sao, Đức thiết lập thông số Corners bằng 5.",ans:true,exp:"Đúng. Corners = 5 tạo sao 5 cánh."},
+    {k:"d",text:"Khi ngôi sao vàng bị lá cờ đỏ mới vẽ đè lên khuất mất, Đức bắt buộc phải xóa ngôi sao đi vẽ lại từ đầu chứ không thể đổi thứ tự lớp.",ans:false,exp:"Sai. Chỉ cần dùng Raise/Lower (hoặc Bring to Top) để đưa ngôi sao lên trên."}
+  ],tip:"Thứ tự lớp đối tượng và thông số công cụ hình sao."},
+  {id:"tf_ex16",outline:false,tfSlot:"b12",topic:"t4",stem:"Bạn Hà so sánh phần mềm Adobe Photoshop, GIMP và Inkscape khi thực hiện đồ án thiết kế sách ảnh lớp 10:",items:[
+    {k:"a",text:"Vùng hình chữ nhật biểu diễn khổ giấy in ở giữa Canvas trong Inkscape gọi là Page (Trang in).",ans:true,exp:"Đúng. Page xác định khung trang in chuẩn."},
+    {k:"b",text:"Trong Inkscape, tệp dự án có thể lưu lại bằng định dạng .svg để lần sau mở lên tiếp tục chỉnh sửa từng hình khối.",ans:true,exp:"Đúng. SVG giữ nguyên cấu trúc đối tượng vectơ."},
+    {k:"c",text:"Ảnh chụp phong cảnh trường bằng máy ảnh là ảnh vectơ nên phóng to vô hạn không bao giờ mờ.",ans:false,exp:"Sai. Ảnh chụp từ máy ảnh là ảnh điểm ảnh (Bitmap)."},
+    {k:"d",text:"GIMP và Adobe Photoshop phù hợp nhất để chỉnh màu, làm mịn ảnh chân dung, còn Inkscape phù hợp nhất để vẽ biểu tượng, logo và sơ đồ.",ans:true,exp:"Đúng. Đúng phân loại Bitmap vs Vector."}
+  ],tip:"Phân biệt đúng chức năng GIMP/Photoshop và Inkscape."},
+  {id:"tf_ex17",outline:false,tfSlot:"b12",topic:"t4",stem:"Khi làm quen với giao diện Inkscape lần đầu trên máy tính phòng Tin học, bạn Vy đưa ra 4 nhận xét sau:",items:[
+    {k:"a",text:"Thanh thực đơn (Menu bar) ở trên cùng chứa các bảng chọn như File, Edit, Object, Path, Text…",ans:true,exp:"Đúng. Menu bar tập hợp đầy đủ lệnh thao tác."},
+    {k:"b",text:"Thanh trạng thái ở phía dưới cùng màn hình cung cấp thông tin nhắc thao tác, tọa độ chuột và mức thu phóng.",ans:true,exp:"Đúng. Status bar hỗ trợ theo dõi thông tin nhanh."},
+    {k:"c",text:"Khi kéo chuột vẽ hình chữ nhật, giữ phím Shift để khóa tỉ lệ biến hình chữ nhật thành hình vuông.",ans:false,exp:"Sai. Giữ Ctrl khóa tỉ lệ thành hình vuông; giữ Shift vẽ từ tâm."},
+    {k:"d",text:"Khi thiết kế huy hiệu gồm 3 vòng tròn đồng tâm xếp lớp (to ở dưới, nhỏ ở trên), ta có thể dùng thứ tự lớp để đảm bảo vòng tròn nhỏ luôn nổi rõ lên trên cùng.",ans:true,exp:"Đúng. Quản lí thứ tự lớp giúp các hình đồng tâm hiển thị rõ ràng."}
+  ],tip:"Các phím tắt vẽ hình và thứ tự lớp trong Inkscape."},
+
+  // ===== CÂU 2 Đ/S: BÀI 14 - ĐỐI TƯỢNG ĐƯỜNG VÀ VĂN BẢN (8 câu: 3 dc + 5 ex) =====
+  {id:"tf_dc04",outline:true,outlineNo:4,tfSlot:"b14",topic:"t4",stem:"Nhóm thiết kế của một lớp 10 sử dụng phần mềm Inkscape để vẽ một tấm băng rôn chào mừng ngày Hội khỏe Phù Đổng của trường. Trong bản thiết kế có hình ngọn lửa cách điệu được vẽ tự do và dòng chữ tiêu đề uốn lượn theo hình vòng cung. Xét các nhận định sau:",items:[
+    {k:"a",text:"Đối tượng đường (Path) trong Inkscape được tạo thành từ các đoạn thẳng hoặc đoạn cong nối với nhau thông qua các điểm neo (điểm nút – Node).",ans:true,exp:"Đúng. Path gồm các Node liên kết bởi các Segment."},
+    {k:"b",text:"Công cụ dùng để vẽ các đường cong tự do hoặc đường gấp khúc bằng cách đặt từng điểm nút trong hộp công cụ của Inkscape có tên là Draw Bezier curves and straight lines (công cụ bút Pen).",ans:true,exp:"Đúng. Đó là công cụ bút Pen/Bezier."},
+    {k:"c",text:"Sau khi vẽ xong một hình chữ nhật bằng công cụ tạo hình khối cơ bản, người dùng có thể dùng ngay công cụ tinh chỉnh điểm nút (Edit paths by nodes) để kéo cong tự do từng cạnh của hình chữ nhật đó mà không cần chuyển đổi định dạng đối tượng.",ans:false,exp:"Sai. Phải dùng Path → Object to Path trước khi kéo cong cạnh."},
+    {k:"d",text:"Để dòng chữ tiêu đề của lớp chạy uốn lượn bám theo đường viền của một hình cung tròn đã vẽ sẵn, nhóm thiết kế cần chọn đồng thời cả đối tượng văn bản và đường cung tròn rồi thực hiện lệnh Text → Put on Path.",ans:true,exp:"Đúng. Put on Path yêu cầu chọn cùng lúc Text và Path."}
+  ],tip:"Bắt buộc Path → Object to Path trước khi uốn cong hình khối cơ bản."},
+  {id:"tf_dc05",outline:true,outlineNo:5,tfSlot:"b14",topic:"t4",stem:"Bạn Mai nhận nhiệm vụ thiết kế logo cho câu lạc bộ Sách của trường trên Inkscape. Ý tưởng của Mai là tạo ra chữ cái \"S\" cách điệu mang dáng dấp của một trang sách đang mở bằng cách chỉnh sửa trực tiếp hình dáng các nét chữ. Đánh giá các phát biểu sau của Mai:",items:[
+    {k:"a",text:"Để nhập nội dung văn bản vào trang vẽ trong Inkscape, người dùng chọn biểu tượng chữ A (Create and edit text objects) trên hộp công cụ.",ans:true,exp:"Đúng. Biểu tượng chữ A là công cụ văn bản."},
+    {k:"b",text:"Các thuộc tính định dạng chữ cơ bản như kiểu phông chữ (Font family), cỡ chữ (Font size), in đậm, in nghiêng được chỉnh trên thanh điều khiển thuộc tính của công cụ văn bản.",ans:true,exp:"Đúng. Chỉnh trực tiếp trên thanh thuộc tính Text."},
+    {k:"c",text:"Khi sử dụng công cụ tinh chỉnh điểm nút (Node tool), mỗi điểm neo trơn (mượt) thường đi kèm với hai điểm điều khiển (tay đòn tiếp tuyến) giúp thay đổi độ cong và hướng uốn của đoạn đường đi qua điểm đó.",ans:true,exp:"Đúng. Hai tay đòn tiếp tuyến kiểm soát độ cong."},
+    {k:"d",text:"Sau khi gõ chữ \"S\" bằng công cụ văn bản, Mai dùng lệnh Path → Object to Path để kéo giãn từng góc chữ. Sau khi thực hiện lệnh này, Mai vẫn có thể dùng công cụ văn bản để gõ thêm chữ \"ách\" nối tiếp vào đối tượng đó.",ans:false,exp:"Sai. Object to Path đã biến chữ thành đối tượng đường vectơ nên không gõ thêm chữ được nữa."}
+  ],tip:"Sau Path → Object to Path, chữ không còn là đối tượng văn bản."},
+  {id:"tf_dc06",outline:true,outlineNo:6,tfSlot:"b14",topic:"t4",stem:"Trong tiết thực hành Tin học, thầy giáo yêu cầu học sinh vẽ một chiếc lá cây có đường gân uốn lượn mềm mại và gắn tên loài cây chạy dọc theo mép chiếc lá. Nhận xét các giải pháp mà bạn Hùng đưa ra:",items:[
+    {k:"a",text:"Trong Inkscape, một đoạn đường nối giữa hai điểm neo liên tiếp được gọi là một đoạn (Segment).",ans:true,exp:"Đúng. Segment là đoạn nối hai điểm neo liên tiếp."},
+    {k:"b",text:"Lệnh Text → Remove from Path có tác dụng tách đối tượng văn bản ra khỏi đường dẫn, đưa dòng chữ trở lại trạng thái nằm ngang bình thường.",ans:true,exp:"Đúng. Remove from Path hoàn tác Put on Path."},
+    {k:"c",text:"Nếu Hùng muốn biến một góc nhọn (điểm neo góc) trên chiếc lá thành một đường cong uốn lượn trơn tru, bạn ấy có thể chọn điểm neo đó và nhấp vào biểu tượng làm trơn nút (Make selected nodes smooth) trên thanh điều khiển thuộc tính.",ans:true,exp:"Đúng. Chuyển điểm neo góc thành điểm neo trơn."},
+    {k:"d",text:"Khi Hùng đặt dòng chữ chạy dọc theo đường viền của chiếc lá bằng lệnh Put on Path, sau đó bạn ấy xóa bỏ đối tượng đường viền chiếc lá đi thì dòng chữ vẫn giữ nguyên hình dáng uốn lượn như cũ trên trang vẽ.",ans:false,exp:"Sai. Khi xóa đường dẫn, dòng chữ sẽ tự trở về nằm thẳng bình thường."}
+  ],tip:"Cơ chế liên kết giữa văn bản và đường dẫn."},
+  {id:"tf_ex18",outline:false,tfSlot:"b14",topic:"t4",stem:"Bạn Phong thiết kế con dấu hình tròn cho câu lạc bộ Nhiếp ảnh bằng Inkscape, có dòng chữ chạy uốn theo viền vòng tròn. Đánh giá các nhận định sau:",items:[
+    {k:"a",text:"Đoạn đường thẳng hoặc đường cong nằm giữa hai điểm neo liên tiếp của đối tượng Path gọi là đoạn (Segment).",ans:true,exp:"Đúng. Định nghĩa Segment trong Inkscape."},
+    {k:"b",text:"Lệnh Text → Remove from Path giúp tách chữ đang uốn theo đường tròn trở về nằm thẳng ngang như ban đầu.",ans:true,exp:"Đúng. Hoàn tác gắn chữ lên đường dẫn."},
+    {k:"c",text:"Một điểm neo góc (hình thoi) không bao giờ có thể chuyển đổi thành điểm neo trơn bằng công cụ Node tool.",ans:false,exp:"Sai. Có thể chọn điểm neo góc rồi bấm Make selected nodes smooth để chuyển sang điểm neo trơn."},
+    {k:"d",text:"Sau khi dùng Text → Put on Path cho chữ chạy theo vòng tròn, nếu muốn xóa vòng tròn mà chữ vẫn giữ nguyên hình cong thì phải chuyển chữ sang Path (Object to Path) trước khi xóa vòng tròn.",ans:true,exp:"Đúng. Chuyển chữ thành đường giúp nó độc lập khỏi đường dẫn gốc."}
+  ],tip:"Chuyển đổi loại điểm neo và tách/độc lập chữ khỏi đường dẫn."},
+  {id:"tf_ex19",outline:false,tfSlot:"b14",topic:"t4",stem:"Khi chỉnh sửa hình dạng các nét chữ nghệ thuật trong Inkscape để làm tiêu đề bìa tập san, bạn Thảo đưa ra 4 phát biểu sau:",items:[
+    {k:"a",text:"Để thêm một đoạn văn bản mới, Thảo chọn công cụ chữ A trên hộp công cụ rồi nhấp lên trang vẽ.",ans:true,exp:"Đúng. Cách tạo đối tượng Text trong Inkscape."},
+    {k:"b",text:"Muốn đổi phông chữ hay cỡ chữ của văn bản đang chọn, Thảo phải chỉnh trên thanh điều khiển thuộc tính của công cụ văn bản.",ans:true,exp:"Đúng. Thanh thuộc tính Text chứa Font family, Font size, đậm, nghiêng…"},
+    {k:"c",text:"Hai tay đòn tiếp tuyến của một điểm neo trơn giúp điều chỉnh độ cong và hướng uốn của đoạn đường đi qua điểm đó.",ans:true,exp:"Đúng. Vai trò của điểm chỉ hướng và đường chỉ hướng."},
+    {k:"d",text:"Sau khi dùng Path → Object to Path chuyển dòng chữ \"TẬP SAN\" thành đường vectơ, Thảo nháy đúp công cụ chữ A vào đó để sửa lại lỗi chính tả dễ dàng.",ans:false,exp:"Sai. Đối tượng đã thành Path nên không sửa nội dung chữ bằng Text tool được nữa."}
+  ],tip:"Hệ quả của lệnh Path → Object to Path lên văn bản."},
+  {id:"tf_ex20",outline:false,tfSlot:"b14",topic:"t4",stem:"Xét quá trình vẽ đường cong bằng công cụ Pen/Bezier và chỉnh điểm neo trong Inkscape:",items:[
+    {k:"a",text:"Trong đối tượng đường, phần nối giữa hai điểm neo liên tiếp gọi là đoạn (Segment).",ans:true,exp:"Đúng. Khái niệm cơ bản của Path."},
+    {k:"b",text:"Cần dùng biểu tượng chữ A trong hộp công cụ để tạo hoặc sửa nội dung các đối tượng văn bản.",ans:true,exp:"Đúng. Công cụ Create and edit text objects."},
+    {k:"c",text:"Điểm neo góc thường có kí hiệu là hình thoi, còn điểm neo trơn tạo sự chuyển tiếp mượt mà giữa hai đoạn cong.",ans:true,exp:"Đúng. Đặc điểm nhận diện hai loại điểm neo."},
+    {k:"d",text:"Nếu chọn mỗi dòng chữ (mà chưa chọn đường dẫn cong đi kèm) thì lệnh Text → Put on Path vẫn tự đoán được đường cong nào để gắn chữ vào.",ans:false,exp:"Sai. Bắt buộc phải chọn đồng thời cả đối tượng văn bản và đường dẫn."}
+  ],tip:"Điều kiện bắt buộc để thực hiện Text → Put on Path."},
+  {id:"tf_ex21",outline:false,tfSlot:"b14",topic:"t4",stem:"Trong Inkscape, bạn Linh muốn làm biểu tượng dòng sông uốn lượn và gắn chữ \"Sông Hàn\" chạy men theo bờ sông:",items:[
+    {k:"a",text:"Khi cần gỡ dòng chữ ra khỏi đường bờ sông để đưa về nằm ngang, Linh dùng lệnh Text → Remove from Path.",ans:true,exp:"Đúng. Chức năng của Remove from Path."},
+    {k:"b",text:"Thanh điều khiển thuộc tính của công cụ văn bản cho phép chọn kiểu chữ, cỡ chữ, in đậm, in nghiêng và căn lề.",ans:true,exp:"Đúng. Chức năng thanh điều khiển thuộc tính Text."},
+    {k:"c",text:"Trên đường dẫn uốn lượn, muốn biến một chỗ gãy nhọn thành cong mượt ta bấm biểu tượng làm trơn nút (Make selected nodes smooth).",ans:true,exp:"Đúng. Cách chuyển điểm neo góc sang neo trơn."},
+    {k:"d",text:"Khi đã gắn chữ \"Sông Hàn\" theo đường dẫn bờ sông, nếu xóa đường dẫn bờ sông đi thì chữ vẫn uốn cong y hệt như khi còn đường dẫn.",ans:false,exp:"Sai. Nếu chưa chuyển chữ sang Path, xóa đường dẫn làm chữ trở về nằm thẳng."}
+  ],tip:"Dự đoán kết quả thao tác Text → Put on Path khi xóa đường dẫn."},
+  {id:"tf_ex22",outline:false,tfSlot:"b14",topic:"t4",stem:"Trong giờ thực hành, bạn Quang biến đổi một hình tam giác cơ bản thành hình trái tim mềm mại bằng Inkscape:",items:[
+    {k:"a",text:"Một đoạn (Segment) trên hình được giới hạn bởi hai điểm neo liên tiếp nhau.",ans:true,exp:"Đúng. Hai Node kề nhau tạo thành một Segment."},
+    {k:"b",text:"Lệnh Text → Remove from Path có tác dụng chuyển một hình tam giác cơ bản thành hình tròn.",ans:false,exp:"Sai. Remove from Path dùng để tách văn bản khỏi đường dẫn."},
+    {k:"c",text:"Để bẻ cong các cạnh tam giác, trước tiên Quang cần chuyển hình tam giác thành đối tượng đường (Path → Object to Path) rồi chỉnh bằng Node tool.",ans:true,exp:"Đúng. Phải chuyển sang Path trước khi chỉnh cạnh tự do."},
+    {k:"d",text:"Nếu Quang gắn thêm chữ \"Yêu\" lên viền hình trái tim rồi sau đó đổi độ cong của đường viền trái tim (chưa chuyển chữ sang Path), dòng chữ sẽ tự uốn theo hình dáng mới của đường viền.",ans:true,exp:"Đúng. Vì văn bản vẫn đang gắn động vào đường dẫn."}
+  ],tip:"Cơ chế liên kết động giữa chữ và đường dẫn trong Inkscape."},
+
+  // ===== CÂU 3 Đ/S: BÀI 16 - NGÔN NGỮ LẬP TRÌNH BẬC CAO VÀ PYTHON (7 câu: 3 dc + 4 ex) =====
+  {id:"tf_dc07",outline:true,outlineNo:7,tfSlot:"b16",topic:"t5",stem:"Minh là học sinh lớp 10 mới bắt đầu làm quen với lập trình và chọn ngôn ngữ Python để học tập vì phổ biến trong Trí tuệ nhân tạo (AI) và Khoa học dữ liệu. Đánh giá các nhận định sau của Minh:",items:[
+    {k:"a",text:"Python là một ngôn ngữ lập trình bậc cao do nhà khoa học máy tính Guido van Rossum tạo ra.",ans:true,exp:"Đúng. Guido van Rossum là cha đẻ của Python."},
+    {k:"b",text:"Để máy tính thực thi được chương trình Python, hệ thống cần sử dụng chương trình dịch để chuyển mã nguồn sang ngôn ngữ máy.",ans:true,exp:"Đúng. Cần trình thông dịch chuyển sang mã máy."},
+    {k:"c",text:"Một chương trình viết bằng Python trên hệ điều hành Windows không thể mang sang chạy trên hệ điều hành macOS hay Linux vì ngôn ngữ bậc cao phụ thuộc chặt chẽ vào phần cứng.",ans:false,exp:"Sai. Ngôn ngữ bậc cao độc lập với phần cứng."},
+    {k:"d",text:"Nếu Minh mở cửa sổ Python Shell (chế độ gõ lệnh trực tiếp) và gõ biểu thức 15+25*2 rồi nhấn Enter, màn hình sẽ hiển thị ngay kết quả là 65 mà không cần dùng lệnh print().",ans:true,exp:"Đúng. 15 + 50 = 65; Shell tự hiển thị kết quả."}
+  ],tip:"Đặc điểm Python và chế độ trực tiếp Python Shell."},
+  {id:"tf_dc08",outline:true,outlineNo:8,tfSlot:"b16",topic:"t5",stem:"Trong tiết thực hành Tin học đầu tiên về Python, cô giáo hướng dẫn cả lớp khởi động phần mềm IDLE, làm quen với dấu nhắc >>> và thực hành viết các câu lệnh xuất dữ liệu. Đánh giá nhận xét của bạn Lan:",items:[
+    {k:"a",text:"Ký hiệu >>> xuất hiện trên màn hình cửa sổ IDLE Shell báo hiệu Python đang sẵn sàng nhận lệnh ở chế độ gõ lệnh trực tiếp.",ans:true,exp:"Đúng. Dấu nhắc >>> của Python Shell."},
+    {k:"b",text:"Trong chế độ soạn thảo của IDLE, người dùng có thể nhấn phím F5 (hoặc chọn Run → Run Module) để chạy toàn bộ chương trình vừa viết.",ans:true,exp:"Đúng. F5 là phím tắt chạy tệp chương trình."},
+    {k:"c",text:"Lệnh Print(\"Tin hoc 10\") và print(\"Tin hoc 10\") đều cho kết quả hiển thị giống nhau vì Python không phân biệt chữ hoa và chữ thường trong tên lệnh.",ans:false,exp:"Sai. Python phân biệt chữ hoa/chữ thường (Print lỗi NameError)."},
+    {k:"d",text:"Khi Lan soạn thảo một tệp chương trình gồm 5 câu lệnh trong cửa sổ soạn thảo (File → New File) và nhấn F5 để chạy, IDLE sẽ yêu cầu lưu tệp tin với đuôi .py trước khi thực thi.",ans:true,exp:"Đúng. Tệp mã nguồn Python có đuôi .py."}
+  ],tip:"Phân biệt chữ hoa/thường và thao tác trong IDLE."},
+  {id:"tf_dc09",outline:true,outlineNo:9,tfSlot:"b16",topic:"t5",stem:"Nhóm của Nguyên được giao nhiệm vụ viết một đoạn mã Python ngắn để tính toán và in ra bảng thông báo điểm trung bình môn Tin học của nhóm 1. Đánh giá các nhận định sau:",items:[
+    {k:"a",text:"Ngôn ngữ máy là ngôn ngữ duy nhất mà bộ vi xử lý của máy tính có thể trực tiếp hiểu và thực hiện được.",ans:true,exp:"Đúng. Vi xử lí chỉ thực thi trực tiếp mã nhị phân."},
+    {k:"b",text:"Lệnh print() trong Python chỉ có thể dùng để in ra các chuỗi ký tự đặt trong dấu nháy kép, không thể in trực tiếp kết quả của các phép tính số học.",ans:false,exp:"Sai. print() in trực tiếp được biểu thức số học, biến và nhiều giá trị."},
+    {k:"c",text:"Khi viết sai quy tắc ngữ pháp của Python (ví dụ thiếu dấu ngoặc đóng trong lệnh print(\"Xin chao\"), trình thông dịch sẽ báo lỗi cú pháp (SyntaxError) và dừng thực hiện lệnh đó.",ans:true,exp:"Đúng. Vi phạm cú pháp gây SyntaxError."},
+    {k:"d",text:"Nếu bạn Nguyên gõ lệnh print(\"Điểm TB môn Tin nhóm 1=\",(10+8+7+7)/4) trong Python, kết quả in ra màn hình sẽ là Điểm TB môn Tin nhóm 1=10+8+7+7/4.",ans:false,exp:"Sai. Biểu thức ngoài dấu nháy được tính và in ra 8.0."}
+  ],tip:"Nội dung trong nháy kép in nguyên văn; ngoài nháy kép được tính toán."},
+  {id:"tf_ex23",outline:false,tfSlot:"b16",topic:"t5",stem:"Bạn Đạt mới cài đặt Python và thử chạy một số câu lệnh đầu tiên trên IDLE Shell. Đánh giá các nhận định sau:",items:[
+    {k:"a",text:"Ngôn ngữ máy sử dụng trực tiếp các dãy bit 0 và 1 để bộ vi xử lí thực thi.",ans:true,exp:"Đúng. Đặc điểm cơ bản của ngôn ngữ máy."},
+    {k:"b",text:"Python được xếp vào nhóm ngôn ngữ lập trình bậc cao do Guido van Rossum sáng tạo.",ans:true,exp:"Đúng. Lịch sử và phân loại Python."},
+    {k:"c",text:"Gõ lệnh print(100 - 20 * 3) không cần dùng dấu nháy quanh phép tính sẽ báo lỗi SyntaxError.",ans:false,exp:"Sai. In trực tiếp kết quả số 40 (20*3=60, 100-60=40)."},
+    {k:"d",text:"Tại dấu nhắc >>> của Python Shell, gõ (8 + 4) * 2 - 6 rồi nhấn Enter thì màn hình hiện ngay số 18.",ans:true,exp:"Đúng. 12 * 2 - 6 = 24 - 6 = 18."}
+  ],tip:"Ngôn ngữ máy, Python Shell và thứ tự ưu tiên phép toán."},
+  {id:"tf_ex24",outline:false,tfSlot:"b16",topic:"t5",stem:"Khi tìm hiểu về chương trình dịch và lỗi cú pháp trong Python, bạn Khôi đưa ra 4 phát biểu sau:",items:[
+    {k:"a",text:"Chương trình dịch có vai trò chuyển đổi chương trình viết bằng ngôn ngữ bậc cao (mã nguồn) sang ngôn ngữ máy để máy tính thực hiện.",ans:true,exp:"Đúng. Vai trò cốt lõi của chương trình dịch."},
+    {k:"b",text:"Hàm print() dùng để xuất thông tin, kết quả biểu thức hoặc giá trị biến ra màn hình.",ans:true,exp:"Đúng. Chức năng cơ bản của print()."},
+    {k:"c",text:"Câu lệnh print(\"Chào lớp 10\" bị thiếu dấu ngoặc đóng sẽ gây ra lỗi cú pháp (SyntaxError).",ans:true,exp:"Đúng. Thiếu dấu ngoặc là lỗi cú pháp kinh điển."},
+    {k:"d",text:"Lệnh print(\"Kết quả =\", 2 + 3 * 4) sẽ in ra màn hình dòng chữ Kết quả = 20.",ans:false,exp:"Sai. Nhân trước cộng sau: 3 * 4 = 12, 2 + 12 = 14 → in Kết quả = 14."}
+  ],tip:"Ưu tiên nhân/chia trước cộng/trừ khi kết hợp trong print()."},
+  {id:"tf_ex25",outline:false,tfSlot:"b16",topic:"t5",stem:"Một học sinh so sánh hai chế độ làm việc của phần mềm IDLE khi viết mã Python:",items:[
+    {k:"a",text:"Chế độ soạn thảo (File → New File) cho phép viết nhiều câu lệnh, lưu thành tệp .py và chạy toàn bộ bằng phím F5.",ans:true,exp:"Đúng. Chức năng của IDLE Editor."},
+    {k:"b",text:"Ngôn ngữ bậc cao Python được thiết kế gần gũi với ngôn ngữ tự nhiên nên dễ đọc, dễ viết hơn ngôn ngữ máy.",ans:true,exp:"Đúng. Ưu điểm nổi bật của ngôn ngữ bậc cao."},
+    {k:"c",text:"Câu lệnh print(5 ** 2) trong Python cho kết quả bằng 10 vì ** là phép nhân đôi.",ans:false,exp:"Sai. ** là phép lũy thừa: 5 ** 2 = 25."},
+    {k:"d",text:"Câu lệnh print(\"2 + 3 =\", 2 + 3) in ra đúng dòng chữ: 2 + 3 = 5.",ans:true,exp:"Đúng. Chuỗi '2 + 3 =' in nguyên văn, biểu thức 2 + 3 được tính thành 5."}
+  ],tip:"Phân biệt ** (lũy thừa) và print() kết hợp xâu với số."},
+  {id:"tf_ex26",outline:false,tfSlot:"b16",topic:"t5",stem:"Bạn Hân gõ thử các biểu thức vào cửa sổ Python Shell có dấu nhắc >>>. Xét tính đúng/sai:",items:[
+    {k:"a",text:"Hàm print() có thể in ra một dòng trống nếu gọi print() không có tham số bên trong.",ans:true,exp:"Đúng. print() in kí tự xuống dòng tạo dòng trống."},
+    {k:"b",text:"Python bắt buộc phải viết mã hoàn toàn bằng dãy số nhị phân 0 và 1 mới chạy được.",ans:false,exp:"Sai. Đó là ngôn ngữ máy, không phải Python."},
+    {k:"c",text:"Khi gõ lệnh print(\"Xin chào) (quên đóng dấu nháy kép), trình thông dịch sẽ báo lỗi SyntaxError.",ans:true,exp:"Đúng. Thiếu dấu nháy kép đóng gây lỗi cú pháp."},
+    {k:"d",text:"Trong Python Shell, gõ biểu thức 20 // 3 + 20 % 3 rồi nhấn Enter sẽ hiển thị kết quả bằng 8.",ans:true,exp:"Đúng. 20 // 3 = 6 (phần nguyên) và 20 % 3 = 2 (phần dư) → 6 + 2 = 8."}
+  ],tip:"Tính toán chính xác // và % trong Python Shell."},
+
+  // ===== CÂU 4 Đ/S: BÀI 18 - CÁC LỆNH VÀO RA ĐƠN GIẢN (7 câu: 3 dc + 4 ex) =====
+  {id:"tf_dc10",outline:true,outlineNo:10,tfSlot:"b18",topic:"t5",stem:"Bạn An viết một chương trình Python nhỏ để quản lý thông tin cá nhân của học sinh gồm họ tên, tuổi và chiều cao nhập từ bàn phím rồi hiển thị ra màn hình. Đánh giá các nhận định của An:",items:[
+    {k:"a",text:"Lệnh input(\"Nhap ho ten: \") sẽ hiển thị dòng chữ \"Nhap ho ten: \" lên màn hình để nhắc người dùng nhập dữ liệu.",ans:true,exp:"Đúng. Chuỗi trong input() là dòng nhắc nhập."},
+    {k:"b",text:"Lệnh print() có thể in cùng lúc nhiều giá trị khác nhau ra màn hình bằng cách ngăn cách các giá trị bởi dấu phẩy (,).",ans:true,exp:"Đúng. Dấu phẩy ngăn cách và tự thêm một dấu cách."},
+    {k:"c",text:"Nếu An viết lệnh tuoi = input(\"Nhap tuoi: \") mà không dùng hàm ép kiểu, biến tuoi sẽ mang kiểu số nguyên (int) nếu người dùng nhập toàn chữ số.",ans:false,exp:"Sai. input() luôn trả về kiểu str dù nhập toàn chữ số."},
+    {k:"d",text:"Để nhập chiều cao tính theo mét (ví dụ 1.65) từ bàn phím và dùng được trong các phép tính toán học sau đó, An cần viết câu lệnh chieucao = float(input(\"Nhap chieu cao: \")).",ans:true,exp:"Đúng. Dùng float() để nhập số thực."}
+  ],tip:"input() mặc định trả về str; cần int()/float() để tính toán."},
+  {id:"tf_dc11",outline:true,outlineNo:11,tfSlot:"b18",topic:"t5",stem:"Nhóm của Bình viết chương trình tính chu vi hình chữ nhật với chiều dài a và chiều rộng b nhập từ bàn phím:\n• a = int(input(\"Nhập chiều dài: \"))\n• b = int(input(\"Nhập chiều rộng: \"))\n• print(\"Chu vi là:\", (a + b) * 2)",items:[
+    {k:"a",text:"Hàm int() trong đoạn chương trình trên có tác dụng chuyển đổi dữ liệu nhập từ bàn phím sang kiểu số nguyên.",ans:true,exp:"Đúng. Ép kiểu từ str sang int."},
+    {k:"b",text:"Hàm float() chỉ dùng để chuyển đổi các số nguyên sang xâu ký tự, không thể chuyển đổi xâu ký tự sang số thực.",ans:false,exp:"Sai. float() chuyển sang số thực; chuyển sang xâu dùng str()."},
+    {k:"c",text:"Khi chạy chương trình, nếu người dùng nhập chiều dài là 5.5 (một số thập phân) vào biến a, chương trình vẫn chạy bình thường và tự làm tròn thành 5.",ans:false,exp:"Sai. int(\"5.5\") báo lỗi ValueError."},
+    {k:"d",text:"Khi chạy chương trình, nếu người dùng nhập a = 6 và b = 4, màn hình sẽ hiển thị chính xác dòng thông báo: Chu vi là: 20.",ans:true,exp:"Đúng. (6 + 4) * 2 = 20."}
+  ],tip:"Phân biệt int(), float(), str() và lỗi ValueError."},
+  {id:"tf_dc12",outline:true,outlineNo:12,tfSlot:"b18",topic:"t5",stem:"Lan tạo một ứng dụng tính tiền hóa đơn mua trà sữa cho căng-tin trường. Người bán nhập đơn giá gia (số nguyên) và số lượng sl (số nguyên) để tự tính tổng tiền. Đánh giá các phát biểu sau:",items:[
+    {k:"a",text:"Hàm str(x) được dùng để chuyển đổi giá trị x từ kiểu số sang kiểu xâu ký tự.",ans:true,exp:"Đúng. Dùng str() để chuyển số thành xâu."},
+    {k:"b",text:"Trong Python, mỗi lệnh print() sau khi thực hiện xong sẽ mặc định tự động xuống dòng cho lần in tiếp theo.",ans:true,exp:"Đúng. Tham số end mặc định là xuống dòng."},
+    {k:"c",text:"Giả sử đơn giá gia = 25000 (kiểu int) và số lượng sl = 3 (kiểu int), nếu Lan viết lệnh print(\"Tổng tiền: \" + str(gia * sl) + \" dong\") thì chương trình sẽ in ra Tổng tiền: 75000 dong mà không bị lỗi.",ans:true,exp:"Đúng. str(gia * sl) thành xâu nên nối bằng dấu + hợp lệ."},
+    {k:"d",text:"Nếu Lan kiểm tra kiểu dữ liệu bằng lệnh type(15.0), kết quả trả về sẽ cho biết giá trị này thuộc kiểu int vì phần thập phân bằng 0.",ans:false,exp:"Sai. Có dấu chấm thập phân (15.0) nên Python xếp vào kiểu float."}
+  ],tip:"Nối xâu với số bằng str() và nhận diện kiểu float của 15.0."},
+  {id:"tf_ex27",outline:false,tfSlot:"b18",topic:"t5",stem:"Bạn Tài viết chương trình Python tính tiền điện sinh hoạt phải trả trong tháng (đơn giá cố định 2500 đồng/kWh):\n• ten = input(\"Nhập tên chủ hộ: \")\n• kwh = int(input(\"Nhập số điện tiêu thụ (kWh): \"))\n• print(\"Hộ gia đình\", ten, \"phải trả số tiền điện là:\", kwh * 2500, \"đồng\")",items:[
+    {k:"a",text:"Biến ten nhận dữ liệu trực tiếp từ hàm input() nên luôn có kiểu dữ liệu là xâu kí tự (str).",ans:true,exp:"Đúng. input() trả về str."},
+    {k:"b",text:"Hàm int() ở dòng nhập số điện giúp chuyển xâu số nguyên do người dùng gõ thành kiểu số nguyên để nhân với 2500.",ans:true,exp:"Đúng. Đảm bảo phép nhân số học chính xác."},
+    {k:"c",text:"Nếu người dùng gõ \"abc\" vào dòng nhập số điện kwh, chương trình vẫn tự động coi kwh = 0 và chạy bình thường.",ans:false,exp:"Sai. int(\"abc\") gây lỗi ValueError và dừng chương trình."},
+    {k:"d",text:"Nếu nhập tên là \"Lê Văn Tính\" và số điện là 120, màn hình in ra: Hộ gia đình Lê Văn Tính phải trả số tiền điện là: 300000 đồng.",ans:true,exp:"Đúng. 120 * 2500 = 300000."}
+  ],tip:"Vận dụng input(), int() và print() trong bài toán tiền điện."},
+  {id:"tf_ex28",outline:false,tfSlot:"b18",topic:"t5",stem:"Bạn Thảo viết chương trình tính chỉ số BMI làm tròn 1 chữ số thập phân:\n• ten = input(\"Họ tên: \")\n• can_nang = float(input(\"Cân nặng (kg): \"))\n• chieu_cao = float(input(\"Chiều cao (m): \"))\n• print(\"BMI là:\", round(can_nang / (chieu_cao * chieu_cao), 1))",items:[
+    {k:"a",text:"Hàm float() được dùng để chuyển xâu số thực (ví dụ \"48.5\" hoặc \"1.58\") từ bàn phím sang kiểu số thực.",ans:true,exp:"Đúng. Chức năng của float()."},
+    {k:"b",text:"Hàm print() mặc định tự động xuống dòng sau khi hoàn thành việc in.",ans:true,exp:"Đúng. Quy tắc mặc định của print()."},
+    {k:"c",text:"Nếu kiểm tra bằng type(can_nang) sau khi nhập 50 (không có phần thập phân), kết quả trả về là <class 'int'>.",ans:false,exp:"Sai. Vì đã ép bằng float() nên type(can_nang) là <class 'float'>."},
+    {k:"d",text:"Nếu nhập can_nang = 48.5 và chieu_cao = 1.58, màn hình in ra đúng: BMI là: 19.4.",ans:true,exp:"Đúng. 48.5 / (1.58 * 1.58) ≈ 19.428, làm tròn 1 chữ số thập phân là 19.4."}
+  ],tip:"Kiểu dữ liệu trả về của float() và bài toán tính BMI."},
+  {id:"tf_ex29",outline:false,tfSlot:"b18",topic:"t5",stem:"Khi thực hành chuyển đổi kiểu dữ liệu giữa int, float và str trong Python, bạn Nam thử 4 câu lệnh sau:",items:[
+    {k:"a",text:"Hàm str(2026) chuyển đổi số nguyên 2026 thành xâu kí tự \"2026\".",ans:true,exp:"Đúng. Chức năng của hàm str()."},
+    {k:"b",text:"Hàm int() có thể chuyển xâu \"25\" thành số nguyên 25.",ans:true,exp:"Đúng. Xâu chỉ chứa chữ số nguyên chuyển được bằng int()."},
+    {k:"c",text:"Lệnh print(\"Tuổi: \" + 16) chạy bình thường và in ra Tuổi: 16 mà không cần hàm str().",ans:false,exp:"Sai. Gây TypeError; phải viết print(\"Tuổi: \" + str(16)) hoặc print(\"Tuổi:\", 16)."},
+    {k:"d",text:"Lệnh print(type(\"123\")) trả về <class 'str'> vì giá trị 123 nằm bên trong cặp dấu nháy kép.",ans:true,exp:"Đúng. Mọi nội dung trong nháy kép đều là str."}
+  ],tip:"Phân biệt lỗi TypeError khi nối str + int và nhận diện kiểu bằng type()."},
+  {id:"tf_ex30",outline:false,tfSlot:"b18",topic:"t5",stem:"Trong một bài kiểm tra thực hành về lệnh vào/ra đơn giản, xét các tình huống sau của xâu và số:",items:[
+    {k:"a",text:"Hàm float() chuyển được xâu \"3.14\" sang kiểu số thực 3.14 và cũng chuyển được số nguyên 5 sang 5.0.",ans:true,exp:"Đúng. float() nhận cả xâu số thực lẫn số nguyên."},
+    {k:"b",text:"Khi in hai giá trị bằng print(\"A\", \"B\"), mặc định Python ngăn cách chúng bằng một dấu cách.",ans:true,exp:"Đúng. Tham số sep mặc định là khoảng trắng ' '."},
+    {k:"c",text:"Lệnh int(\"12.9\") trong Python sẽ tự động làm tròn thành số nguyên 13.",ans:false,exp:"Sai. int(\"12.9\") gây lỗi ValueError."},
+    {k:"d",text:"Nếu x = \"Tin\" và y = 3, lệnh print(x * y + \"10\") sẽ in ra màn hình: TinTinTin10.",ans:true,exp:"Đúng. 'Tin' lặp 3 lần thành 'TinTinTin', nối thêm '10' thành 'TinTinTin10'."}
+  ],tip:"Vận dụng kết hợp toán tử xâu, hàm chuyển kiểu và quy tắc print()."}
+];
+
+/* =========================================================================
+   3. TRẠNG THÁI & LƯU TRỮ
+   ========================================================================= */
+const LS_HISTORY  = "tinhoc10_cki_history_v4";
+const LS_USED_MCQ = "tinhoc10_cki_used_mcq_v4";
+const LS_USED_TF  = "tinhoc10_cki_used_tf_v4";
+const LS_PROFILE  = "tinhoc10_cki_profile_v1";
+const MAX_HISTORY = 100;
+const EXAM_MINUTES = 20;
+const MIN_HARD_PER_EXAM = 4;
+
+let homeConfig = { mode: "exam", feedback: "end" };
+
+let appState = {
+  examId: "",
+  mode: "exam",
+  feedback: "end",
+  studentName: "",
+  studentClass: "",
+  elapsedSec: 0,
+  remainingSec: EXAM_MINUTES * 60,
+  timerHandle: null,
+  submitted: false,
+  isReviewFromHistory: false,
+  mcqList: [],
+  tfList: [],
+  mcqAns: {},
+  tfAns: {},
+  flags: {},
+  reviewFilter: "all"
+};
+
+function safeReadLS(k, fb){
+  try{ const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; }catch{ return fb; }
+}
+function safeWriteLS(k, v){
+  try{ localStorage.setItem(k, JSON.stringify(v)); }catch{}
+}
+function getHistory(){
+  let h = safeReadLS(LS_HISTORY, null);
+  if(h === null) h = safeReadLS("tinhoc10_cki_history_v3", []);
+  return (h || []).map((x, i) => x.recId ? x : { ...x, recId: `leg_${i}_${x.examId}` });
+}
+function fmtScore(n){ return (Math.round(n * 100) / 100).toString().replace(".", ","); }
+function formatClock(sec){
+  const m = Math.floor((sec || 0) / 60), s = (sec || 0) % 60;
+  return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+function pctBadgeCls(pct){ return pct >= 80 ? "hi" : pct >= 65 ? "md" : pct >= 50 ? "lw" : "bad"; }
+function pctColorHex(pct){ return pct >= 80 ? "#059669" : pct >= 65 ? "#2563eb" : pct >= 50 ? "#d97706" : "#dc2626"; }
+function displayIdentity(name, cls){
+  const n = (name || "").trim() || "Học sinh";
+  const c = (cls || "").trim();
+  return c ? `${n} · ${c}` : n;
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function highlightPython(raw){
+  let code = escapeHtml(raw);
+  const strs = [];
+  code = code.replace(/(&quot;.*?&quot;|'[^']*')/g, m => {
+    const idx = strs.push(`<span class="str">${m}</span>`) - 1;
+    return `\u0000S${idx}\u0000`;
+  });
+  code = code.replace(/(#.*)$/gm, `<span class="cmt">$1</span>`);
+  code = code.replace(/\b(if|elif|else|and|or|not|True|False|None|in|is)\b/g, `<span class="kw">$1</span>`);
+  code = code.replace(/\b(print|input|int|float|str|type|round|len|Print)\b(?=\s*\()/g, `<span class="fn">$1</span>`);
+  code = code.replace(/\b(\d+(?:\.\d+)?)\b/g, `<span class="num">$1</span>`);
+  return code.replace(/\u0000S(\d+)\u0000/g, (_, i) => strs[+i]);
+}
+function calcTfPoints(c){ return c===4 ? 1.0 : c===3 ? 0.5 : c===2 ? 0.25 : c===1 ? 0.1 : 0; }
+function getMaxScore(mcqLen, tfLen){ return Math.round((mcqLen * 0.25 + tfLen * 1.0) * 100) / 100; }
+
+/* =========================================================================
+   4. HOME CONFIG & SINH ĐỀ ĐÚNG MA TRẬN 2026–2027 (20 PHÚT)
+   ========================================================================= */
+function pickHomeMode(m){
+  homeConfig.mode = m;
+  document.getElementById("modeExamBtn").classList.toggle("active", m === "exam");
+  document.getElementById("modeOutlineBtn").classList.toggle("active", m === "outline");
+  document.getElementById("modeSubtitle").textContent = m === "exam"
+    ? "12 câu nhiều lựa chọn + 4 câu Đúng/Sai · 20 phút"
+    : "Đề cương đầy đủ: 58 câu TN + 12 câu Đúng/Sai · Tự do thời gian";
+}
+function pickHomeFeedback(f){
+  homeConfig.feedback = f;
+  document.getElementById("fbEndBtn").classList.toggle("active", f === "end");
+  document.getElementById("fbInstBtn").classList.toggle("active", f === "instant");
+}
+
+function pickWithoutRepeat(pool, count, usedSet){
+  const unused = shuffle(pool.filter(q => !usedSet.has(q.id)));
+  let picked = [];
+  if(unused.length >= count){
+    picked = unused.slice(0, count);
+  } else {
+    picked = unused.slice();
+    const remain = count - picked.length;
+    const reused = shuffle(pool.filter(q => usedSet.has(q.id))).slice(0, remain);
+    picked = picked.concat(reused);
+    pool.forEach(q => usedSet.delete(q.id));
+  }
+  picked.forEach(q => usedSet.add(q.id));
+  return picked;
+}
+
+function generateExam(mode){
+  if(mode === "outline"){
+    // Đúng 58 câu đề cương CKI + 12 câu Đúng/Sai từ ảnh đề cương CKI, giữ nguyên thứ tự gốc
+    const chosenMcq = BANK_MCQ.filter(q => q.outline).sort((a,b) => a.outlineNo - b.outlineNo);
+    const chosenTf  = BANK_TF.filter(q => q.outline).sort((a,b) => a.outlineNo - b.outlineNo);
+    return {
+      mcqList: chosenMcq.map(q => ({ ...q, displayOpts: q.options.slice(), correctDisplayIdx: q.ans })),
+      tfList: chosenTf
+    };
+  }
+
+  // ===== ĐÚNG MA TRẬN ĐỀ KIỂM TRA CUỐI KÌ I (2026-2027) =====
+  // Phần I (12 câu):
+  //   C1: b2_b (1)  | C2: b8_b (1)  | C3: b9_b (1)  | C4: b11_b (1)
+  //   C5,C6: b15_h (2) | C7,C8: b15_vd (2)
+  //   C9,C10: b19_b (2) | C11,C12: b19_h (2)
+  const usedMcq = new Set(safeReadLS(LS_USED_MCQ, []));
+  const usedTf  = new Set(safeReadLS(LS_USED_TF, []));
+
+  const matrixSlots = [
+    ["b2_b", 1],
+    ["b8_b", 1],
+    ["b9_b", 1],
+    ["b11_b", 1],
+    ["b15_h", 2],
+    ["b15_vd", 2],
+    ["b19_b", 2],
+    ["b19_h", 2]
+  ];
+
+  let chosenMcq = [];
+  matrixSlots.forEach(([slot, cnt]) => {
+    chosenMcq.push(...pickWithoutRepeat(BANK_MCQ.filter(q => q.slot === slot), cnt, usedMcq));
+  });
+
+  // Đảm bảo tối thiểu MIN_HARD_PER_EXAM (4 câu) khó nhận biết, vẫn giữ đúng từng ô ma trận!
+  let hardCount = chosenMcq.filter(q => q.hard).length;
+  if(hardCount < MIN_HARD_PER_EXAM){
+    const chosenIds = new Set(chosenMcq.map(q => q.id));
+    const nonHardIdxs = shuffle(chosenMcq.map((q, i) => q.hard ? -1 : i).filter(i => i >= 0));
+    for(const idx of nonHardIdxs){
+      if(hardCount >= MIN_HARD_PER_EXAM) break;
+      const targetSlot = chosenMcq[idx].slot;
+      const candAll = BANK_MCQ.filter(q => q.hard && q.slot === targetSlot && !chosenIds.has(q.id));
+      if(!candAll.length) continue;
+      const candUnused = shuffle(candAll.filter(q => !usedMcq.has(q.id)));
+      const replacement = candUnused.length ? candUnused[0] : shuffle(candAll)[0];
+      usedMcq.delete(chosenMcq[idx].id);
+      chosenIds.delete(chosenMcq[idx].id);
+      chosenMcq[idx] = replacement;
+      chosenIds.add(replacement.id);
+      usedMcq.add(replacement.id);
+      hardCount++;
+    }
+  }
+
+  // Phần II (4 câu đúng thứ tự ma trận):
+  //   Câu 1: Bài 12 (b12) | Câu 2: Bài 14 (b14) | Câu 3: Bài 16 (b16) | Câu 4: Bài 18 (b18)
+  const chosenTf = [
+    ...pickWithoutRepeat(BANK_TF.filter(q => q.tfSlot === "b12"), 1, usedTf),
+    ...pickWithoutRepeat(BANK_TF.filter(q => q.tfSlot === "b14"), 1, usedTf),
+    ...pickWithoutRepeat(BANK_TF.filter(q => q.tfSlot === "b16"), 1, usedTf),
+    ...pickWithoutRepeat(BANK_TF.filter(q => q.tfSlot === "b18"), 1, usedTf)
+  ];
+
+  safeWriteLS(LS_USED_MCQ, Array.from(usedMcq));
+  safeWriteLS(LS_USED_TF, Array.from(usedTf));
+
+  const mcqList = chosenMcq.map(q => {
+    const idxs = shuffle([0,1,2,3]);
+    return { ...q, displayOpts: idxs.map(i => q.options[i]), correctDisplayIdx: idxs.indexOf(q.ans) };
+  });
+  return { mcqList, tfList: chosenTf };
+}
+
+function showView(name){
+  document.getElementById("homeView").classList.toggle("hidden", name !== "home");
+  document.getElementById("historyView").classList.toggle("hidden", name !== "history");
+  document.getElementById("examView").classList.toggle("hidden", name !== "exam");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderHome(){
+  const prof = safeReadLS(LS_PROFILE, { name:"", cls:"" });
+  document.getElementById("studentName").value = prof.name || "";
+  document.getElementById("studentClass").value = prof.cls || "";
+  document.getElementById("navHistCount").textContent = getHistory().length;
+  document.getElementById("poolInfo").textContent = `${BANK_MCQ.length} câu TN · ${BANK_TF.length} câu Đ/S`;
+}
+
+function startNewExam(){
+  stopTimer();
+  const name = document.getElementById("studentName").value.trim() || safeReadLS(LS_PROFILE, {}).name || "";
+  const cls  = document.getElementById("studentClass").value.trim() || safeReadLS(LS_PROFILE, {}).cls || "";
+  safeWriteLS(LS_PROFILE, { name, cls });
+
+  appState.studentName = name;
+  appState.studentClass = cls;
+  appState.mode = homeConfig.mode;
+  appState.feedback = homeConfig.feedback;
+  appState.examId = String(Math.floor(1000 + Math.random() * 9000));
+  appState.elapsedSec = 0;
+  appState.remainingSec = appState.mode === "exam" ? EXAM_MINUTES * 60 : 0;
+  appState.submitted = false;
+  appState.isReviewFromHistory = false;
+  appState.mcqAns = {};
+  appState.tfAns = {};
+  appState.flags = {};
+  appState.reviewFilter = "all";
+
+  const built = generateExam(appState.mode);
+  appState.mcqList = built.mcqList;
+  appState.tfList = built.tfList;
+
+  openExamScreen();
+  startTimer();
+}
+
+function openExamScreen(){
+  const modeLabel = appState.mode === "outline" ? "Ôn đề cương" : "Đề chuẩn";
+  document.getElementById("topbarTitle").textContent = `${modeLabel} · #${appState.examId}`;
+  document.getElementById("topbarSubtitle").textContent =
+    `${displayIdentity(appState.studentName, appState.studentClass)}${appState.feedback === "instant" && !appState.submitted ? " · Hiện kết quả trực tiếp" : ""}`;
+
+  const done = appState.submitted;
+  const submitLabel = appState.feedback === "instant" ? "Hoàn thành" : "Nộp bài";
+  document.getElementById("btnSubmitTop").textContent = submitLabel;
+  document.getElementById("btnSubmitSide").textContent = submitLabel;
+
+  document.getElementById("btnSubmitTop").classList.toggle("hidden", done);
+  document.getElementById("btnNewExamTop").classList.toggle("hidden", !done);
+  document.getElementById("btnBackHistTop").classList.toggle("hidden", !done);
+  document.getElementById("sidebarActions").classList.toggle("hidden", done);
+  document.getElementById("resultSummary").classList.toggle("hidden", !done);
+  document.getElementById("timerBox").classList.toggle("hidden", done);
+  document.getElementById("liveScoreChip").classList.toggle("hidden", done || appState.feedback !== "instant");
+
+  document.getElementById("navP1Label").textContent = `Phần I (${appState.mcqList.length} câu)`;
+  document.getElementById("navP2Label").textContent = `Phần II (${appState.tfList.length} câu)`;
+
+  if(!done){
+    document.getElementById("resultSummary").innerHTML = "";
+    updateTimerDisplay();
+  }
+  renderQuestions();
+  renderNavigator();
+  updateProgressChip();
+  showView("exam");
+}
+
+/* =========================================================================
+   5. ĐỒNG HỒ (20 PHÚT CHO ĐỀ CHUẨN)
+   ========================================================================= */
+function startTimer(){
+  stopTimer();
+  appState.timerHandle = setInterval(() => {
+    appState.elapsedSec++;
+    if(appState.mode === "exam"){
+      appState.remainingSec--;
+      if(appState.remainingSec <= 0){
+        appState.remainingSec = 0;
+        updateTimerDisplay();
+        stopTimer();
+        submitExam(true);
+        return;
+      }
+    }
+    updateTimerDisplay();
+  }, 1000);
+}
+function stopTimer(){
+  if(appState.timerHandle){ clearInterval(appState.timerHandle); appState.timerHandle = null; }
+}
+function updateTimerDisplay(){
+  const box = document.getElementById("timerBox");
+  box.classList.remove("warn","danger");
+  if(appState.mode === "outline"){ box.textContent = formatClock(appState.elapsedSec); return; }
+  box.textContent = formatClock(appState.remainingSec);
+  if(appState.remainingSec <= 120) box.classList.add("danger");
+  else if(appState.remainingSec <= 300) box.classList.add("warn");
+}
+
+/* =========================================================================
+   6. HIỂN THỊ CÂU HỎI (KHÔNG HIỂN THỊ CHỦ ĐỀ / ĐỘ KHÓ / MÃ ĐC)
+   ========================================================================= */
+function buildMcqCardInner(q, idx){
+  const pick = appState.mcqAns[idx];
+  const isInstant = appState.feedback === "instant";
+  const reveal = appState.submitted || (isInstant && pick !== undefined);
+  const ok = pick === q.correctDisplayIdx;
+  const fl = !!appState.flags[`p1-${idx}`];
+  const letters = ["A","B","C","D"];
+
+  const optsHtml = q.displayOpts.map((t, oi) => {
+    let cls = "opt-item";
+    if(reveal){
+      if(oi === q.correctDisplayIdx) cls += " correct-answer";
+      else if(oi === pick && !ok) cls += " wrong-answer";
+    } else if(oi === pick){
+      cls += " selected";
+    }
+    const disabled = appState.submitted || (isInstant && pick !== undefined);
+    return `<button type="button" class="${cls}" ${disabled?"disabled":""} onclick="selectMcq(${idx},${oi})">
+      <span class="opt-letter">${letters[oi]}</span>
+      <span class="opt-text">${escapeHtml(t)}</span>
+    </button>`;
+  }).join("");
+
+  let tag = "", exp = "";
+  if(reveal){
+    tag = ok ? `<span class="score-tag full">+0,25 đ</span>` : `<span class="score-tag zero">0 đ</span>`;
+    exp = `<div class="explain-box ${ok?"ok":"no"}">
+      <div class="exp-title">${ok ? "Chính xác" : `Chưa đúng · Đáp án đúng: ${letters[q.correctDisplayIdx]}`}</div>
+      <div>${escapeHtml(q.exp)}</div>
+      ${!ok ? `<div class="review-tip">Ôn lại: ${escapeHtml(q.tip)}</div>` : ""}
+    </div>`;
+  }
+
+  return {
+    cls: `q-card ${reveal ? (ok ? "is-correct" : "is-wrong") : ""}`,
+    html: `
+      <div class="q-head">
+        <div class="q-meta">
+          <span class="q-num">Câu ${idx+1}</span>
+          ${tag}
+        </div>
+        <button type="button" class="flag-btn ${fl?"flagged":""}" onclick="toggleFlag('p1-${idx}')">${fl?"Đã đánh dấu":"Đánh dấu"}</button>
+      </div>
+      <p class="q-stem">${escapeHtml(q.q)}</p>
+      ${q.code ? `<div class="code-block">${highlightPython(q.code)}</div>` : ""}
+      <div class="options-list">${optsHtml}</div>
+      ${exp}`
+  };
+}
+
+function buildTfCardInner(tf, idx){
+  const ansObj = appState.tfAns[idx] || {};
+  const isInstant = appState.feedback === "instant";
+  let okCnt = 0, answeredCnt = 0;
+  tf.items.forEach((it, ii) => {
+    if(ansObj[ii] !== undefined) answeredCnt++;
+    if(ansObj[ii] === it.ans) okCnt++;
+  });
+  const pts = calcTfPoints(okCnt);
+  const allRevealed = appState.submitted || (isInstant && answeredCnt === 4);
+  const fl = !!appState.flags[`p2-${idx}`];
+
+  let tag = "";
+  if(allRevealed){
+    tag = `<span class="score-tag ${okCnt===4?"full":okCnt===0?"zero":"part"}">${okCnt}/4 ý · +${fmtScore(pts)} đ</span>`;
+  } else if(isInstant && answeredCnt > 0){
+    tag = `<span class="badge">${answeredCnt}/4 ý</span>`;
+  }
+
+  const rowsHtml = tf.items.map((it, ii) => {
+    const picked = ansObj[ii];
+    const rowReveal = appState.submitted || (isInstant && picked !== undefined);
+    const ok = picked === it.ans;
+    let cls = "tf-row";
+    if(rowReveal) cls += ok ? " row-correct" : " row-wrong";
+    const disabled = appState.submitted || (isInstant && picked !== undefined);
+    const exp = rowReveal
+      ? `<div class="tf-explain"><span class="tf-verdict ${ok?"ok":"no"}">${ok?"Đúng":"Sai"}</span> (Đáp án: <strong>${it.ans?"Đúng":"Sai"}</strong>) — ${escapeHtml(it.exp)}</div>`
+      : "";
+    return `<div class="${cls}">
+      <div class="tf-stmt"><strong>${it.k})</strong> ${escapeHtml(it.text)}</div>
+      <div class="tf-btns">
+        <button type="button" class="tf-btn ${picked===true?"active-t":""}" ${disabled?"disabled":""} onclick="selectTf(${idx},${ii},true)">Đúng</button>
+        <button type="button" class="tf-btn ${picked===false?"active-f":""}" ${disabled?"disabled":""} onclick="selectTf(${idx},${ii},false)">Sai</button>
+      </div>
+      ${exp}
+    </div>`;
+  }).join("");
+
+  return {
+    cls: `q-card ${allRevealed ? (okCnt===4?"is-correct":okCnt===0?"is-wrong":"is-partial") : ""}`,
+    html: `
+      <div class="q-head">
+        <div class="q-meta">
+          <span class="q-num">Câu ${idx+1}</span>
+          ${tag}
+        </div>
+        <button type="button" class="flag-btn ${fl?"flagged":""}" onclick="toggleFlag('p2-${idx}')">${fl?"Đã đánh dấu":"Đánh dấu"}</button>
+      </div>
+      <p class="q-stem" style="white-space:pre-line">${escapeHtml(tf.stem)}</p>
+      <div class="tf-list">${rowsHtml}</div>
+      ${allRevealed && okCnt < 4 ? `<div class="review-tip">Ôn lại: ${escapeHtml(tf.tip)}</div>` : ""}`
+  };
+}
+
+function renderQuestions(){
+  const area = document.getElementById("questionsArea");
+  const filter = appState.submitted ? appState.reviewFilter : "all";
+  let html = "";
+
+  if(appState.submitted){
+    const chips = [["all","Tất cả"],["wrong","Câu sai / thiếu ý"],["p1","Phần I"],["p2","Phần II"],["flagged","Đánh dấu"]];
+    html += `<div class="filter-bar">${chips.map(([k,l]) => `<button class="filter-chip ${filter===k?"active":""}" onclick="setReviewFilter('${k}')">${l}</button>`).join("")}</div>`;
+  }
+
+  const p1Cards = appState.mcqList.map((q, idx) => {
+    const ok = appState.mcqAns[idx] === q.correctDisplayIdx;
+    const fl = !!appState.flags[`p1-${idx}`];
+    if(filter === "p2") return "";
+    if(filter === "wrong" && ok) return "";
+    if(filter === "flagged" && !fl) return "";
+    const built = buildMcqCardInner(q, idx);
+    return `<article class="${built.cls}" id="card-p1-${idx}">${built.html}</article>`;
+  }).join("");
+
+  if(p1Cards){
+    const maxP1 = fmtScore(appState.mcqList.length * 0.25);
+    html += `<div class="section-head"><h2>Phần I · Trắc nghiệm nhiều lựa chọn (${maxP1} điểm)</h2><p>${appState.mcqList.length} câu hỏi · 0,25 điểm/câu</p></div>${p1Cards}`;
+  }
+
+  const p2Cards = appState.tfList.map((tf, idx) => {
+    const a = appState.tfAns[idx] || {};
+    let okCnt = 0; tf.items.forEach((it, ii) => { if(a[ii] === it.ans) okCnt++; });
+    const fl = !!appState.flags[`p2-${idx}`];
+    if(filter === "p1") return "";
+    if(filter === "wrong" && okCnt === 4) return "";
+    if(filter === "flagged" && !fl) return "";
+    const built = buildTfCardInner(tf, idx);
+    return `<article class="${built.cls}" id="card-p2-${idx}">${built.html}</article>`;
+  }).join("");
+
+  if(p2Cards){
+    html += `<div class="section-head p2"><h2>Phần II · Trắc nghiệm Đúng / Sai (${appState.tfList.length},0 điểm)</h2><p>${appState.tfList.length} câu · 1 ý = 0,1đ · 2 ý = 0,25đ · 3 ý = 0,5đ · 4 ý = 1,0đ</p></div>${p2Cards}`;
+  }
+  if(!p1Cards && !p2Cards){
+    html += `<div class="empty-state">Không có câu hỏi nào khớp với bộ lọc hiện tại.</div>`;
+  }
+  area.innerHTML = html;
+}
+
+function setReviewFilter(f){ appState.reviewFilter = f; renderQuestions(); }
+
+function selectMcq(qIdx, optIdx){
+  if(appState.submitted) return;
+  if(appState.feedback === "instant" && appState.mcqAns[qIdx] !== undefined) return;
+  appState.mcqAns[qIdx] = optIdx;
+  const card = document.getElementById(`card-p1-${qIdx}`);
+  if(card){
+    if(appState.feedback === "instant"){
+      const built = buildMcqCardInner(appState.mcqList[qIdx], qIdx);
+      card.className = built.cls;
+      card.innerHTML = built.html;
+    } else {
+      card.querySelectorAll(".opt-item").forEach((b, i) => b.classList.toggle("selected", i === optIdx));
+    }
+  }
+  renderNavigator();
+  updateProgressChip();
+}
+
+function selectTf(tfIdx, itemIdx, val){
+  if(appState.submitted) return;
+  if(!appState.tfAns[tfIdx]) appState.tfAns[tfIdx] = {};
+  if(appState.feedback === "instant" && appState.tfAns[tfIdx][itemIdx] !== undefined) return;
+  appState.tfAns[tfIdx][itemIdx] = val;
+  const card = document.getElementById(`card-p2-${tfIdx}`);
+  if(card){
+    if(appState.feedback === "instant"){
+      const built = buildTfCardInner(appState.tfList[tfIdx], tfIdx);
+      card.className = built.cls;
+      card.innerHTML = built.html;
+    } else {
+      const row = card.querySelectorAll(".tf-row")[itemIdx];
+      if(row){
+        const btns = row.querySelectorAll(".tf-btn");
+        btns[0].classList.toggle("active-t", val === true);
+        btns[1].classList.toggle("active-f", val === false);
+      }
+    }
+  }
+  renderNavigator();
+  updateProgressChip();
+}
+
+function toggleFlag(key){
+  appState.flags[key] = !appState.flags[key];
+  const card = document.getElementById(`card-${key}`);
+  if(card){
+    const b = card.querySelector(".flag-btn");
+    const fl = !!appState.flags[key];
+    b.classList.toggle("flagged", fl);
+    b.textContent = fl ? "Đã đánh dấu" : "Đánh dấu";
+  }
+  renderNavigator();
+}
+
+function updateProgressChip(){
+  const total = appState.mcqList.length + appState.tfList.length;
+  let done = 0;
+  for(let i=0;i<appState.mcqList.length;i++) if(appState.mcqAns[i] !== undefined) done++;
+  for(let i=0;i<appState.tfList.length;i++) if(Object.keys(appState.tfAns[i]||{}).length === 4) done++;
+  document.getElementById("progChip").textContent = appState.submitted ? "Đã nộp" : `${done} / ${total}`;
+  if(!appState.submitted && appState.feedback === "instant"){
+    const sc = calculateScores();
+    document.getElementById("liveScoreChip").textContent = `Điểm: ${fmtScore(sc.totalScore)}`;
+  }
+}
+
+function renderNavigator(){
+  const isInst = appState.feedback === "instant";
+  document.getElementById("navP1").innerHTML = appState.mcqList.map((q, i) => {
+    let cls = "nav-btn";
+    const answered = appState.mcqAns[i] !== undefined;
+    if(appState.submitted || (isInst && answered)){
+      cls += (appState.mcqAns[i] === q.correctDisplayIdx) ? " rev-ok" : " rev-no";
+    } else if(answered){
+      cls += " answered";
+    }
+    if(appState.flags[`p1-${i}`]) cls += " flagged";
+    return `<button class="${cls}" onclick="jumpTo('card-p1-${i}')">${i+1}</button>`;
+  }).join("");
+
+  document.getElementById("navP2").innerHTML = appState.tfList.map((tf, i) => {
+    const a = appState.tfAns[i] || {}, cnt = Object.keys(a).length;
+    let cls = "nav-btn";
+    if(appState.submitted || (isInst && cnt === 4)){
+      let ok = 0; tf.items.forEach((it, ii) => { if(a[ii] === it.ans) ok++; });
+      cls += ok === 4 ? " rev-ok" : ok === 0 ? " rev-no" : " rev-partial";
+    } else if(cnt === 4){
+      cls += " answered";
+    } else if(cnt > 0){
+      cls += " partial";
+    }
+    if(appState.flags[`p2-${i}`]) cls += " flagged";
+    return `<button class="${cls}" onclick="jumpTo('card-p2-${i}')">${i+1}</button>`;
+  }).join("");
+}
+
+function jumpTo(id){
+  if(appState.submitted && appState.reviewFilter !== "all"){ appState.reviewFilter = "all"; renderQuestions(); }
+  const el = document.getElementById(id);
+  if(el){
+    el.scrollIntoView({behavior:"smooth", block:"center"});
+    el.classList.remove("highlight-jump"); void el.offsetWidth;
+    el.classList.add("highlight-jump");
+    setTimeout(() => el.classList.remove("highlight-jump"), 1200);
+  }
+  document.getElementById("navSidebar").classList.remove("open");
+}
+
+function scrollToFirstUnanswered(){
+  for(let i=0;i<appState.mcqList.length;i++) if(appState.mcqAns[i] === undefined){ jumpTo(`card-p1-${i}`); return; }
+  for(let i=0;i<appState.tfList.length;i++) if(Object.keys(appState.tfAns[i]||{}).length < 4){ jumpTo(`card-p2-${i}`); return; }
+  openSubmitModal();
+}
+function toggleMobileNav(){ document.getElementById("navSidebar").classList.toggle("open"); }
+
+/* =========================================================================
+   7. NỘP BÀI & TÍNH ĐIỂM
+   ========================================================================= */
+function openSubmitModal(){
+  let missP1 = 0, missP2 = 0;
+  appState.mcqList.forEach((_, i) => { if(appState.mcqAns[i] === undefined) missP1++; });
+  appState.tfList.forEach((_, i) => { if(Object.keys(appState.tfAns[i] || {}).length < 4) missP2++; });
+  const actionWord = appState.feedback === "instant" ? "hoàn thành & lưu kết quả" : "nộp bài";
+  let msg = `Hệ thống sẽ tổng kết và lưu vào lịch sử làm bài. Xác nhận ${actionWord}?`;
+  if(missP1 || missP2){
+    msg = `Bạn vẫn còn chưa hoàn thành:\n` +
+      (missP1 ? `• Phần I: ${missP1} câu\n` : "") +
+      (missP2 ? `• Phần II: ${missP2} câu chưa chọn đủ 4 ý\n` : "") +
+      `\nVẫn ${actionWord} ngay?`;
+  }
+  openModal(appState.feedback === "instant" ? "Hoàn thành" : "Nộp bài", msg, [
+    {label:"Làm tiếp", cls:"btn-outline", onClick:closeModal},
+    {label:appState.feedback === "instant" ? "Hoàn thành" : "Nộp bài", cls:"btn-success", onClick:() => { closeModal(); submitExam(false); }}
+  ]);
+}
+
+function calculateScores(){
+  let p1Correct = 0, tfCorrectItems = 0, p2Score = 0;
+  const topicStats = {};
+  const add = (t, e, m) => {
+    if(!topicStats[t]) topicStats[t] = { earned:0, max:0 };
+    topicStats[t].earned += e; topicStats[t].max += m;
+  };
+  appState.mcqList.forEach((q, i) => {
+    const ok = appState.mcqAns[i] === q.correctDisplayIdx;
+    if(ok) p1Correct++;
+    add(q.topic, ok ? 0.25 : 0, 0.25);
+  });
+  const p1Score = Math.round(p1Correct * 0.25 * 100) / 100;
+  appState.tfList.forEach((tf, i) => {
+    const a = appState.tfAns[i] || {};
+    let okCnt = 0; tf.items.forEach((it, ii) => { if(a[ii] === it.ans) okCnt++; });
+    tfCorrectItems += okCnt;
+    const pts = calcTfPoints(okCnt);
+    p2Score += pts;
+    add(tf.topic, pts, 1.0);
+  });
+  p2Score = Math.round(p2Score * 100) / 100;
+  const totalScore = Math.round((p1Score + p2Score) * 100) / 100;
+  const maxScore = getMaxScore(appState.mcqList.length, appState.tfList.length);
+  const pct = maxScore ? Math.round((totalScore / maxScore) * 100) : 0;
+  return { p1Correct, p1Score, tfCorrectItems, p2Score, totalScore, maxScore, pct, topicStats };
+}
+
+function submitExam(isTimeout){
+  stopTimer();
+  appState.submitted = true;
+  appState.reviewFilter = "all";
+  const sc = calculateScores();
+
+  const now = new Date();
+  const dateStr = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")}/${now.getFullYear()} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+  const hist = getHistory();
+  hist.push({
+    recId: `r_${Date.now()}_${Math.floor(Math.random()*1000)}`,
+    examId: appState.examId,
+    mode: appState.mode,
+    feedback: appState.feedback,
+    studentName: appState.studentName || "Học sinh",
+    studentClass: appState.studentClass || "",
+    elapsedSec: appState.elapsedSec,
+    dateStr,
+    p1Correct: sc.p1Correct,
+    tfCorrectItems: sc.tfCorrectItems,
+    p1Score: sc.p1Score,
+    p2Score: sc.p2Score,
+    totalScore: sc.totalScore,
+    maxScore: sc.maxScore,
+    pct: sc.pct,
+    topicStats: sc.topicStats,
+    mcqSnapshot: appState.mcqList.map(q => ({ id:q.id, displayOpts:q.displayOpts, correctDisplayIdx:q.correctDisplayIdx })),
+    tfSnapshot: appState.tfList.map(t => t.id),
+    mcqAns: appState.mcqAns,
+    tfAns: appState.tfAns,
+    flags: appState.flags
+  });
+  if(hist.length > MAX_HISTORY) hist.splice(0, hist.length - MAX_HISTORY);
+  safeWriteLS(LS_HISTORY, hist);
+
+  document.getElementById("btnSubmitTop").classList.add("hidden");
+  document.getElementById("btnNewExamTop").classList.remove("hidden");
+  document.getElementById("btnBackHistTop").classList.remove("hidden");
+  document.getElementById("sidebarActions").classList.add("hidden");
+  document.getElementById("timerBox").classList.add("hidden");
+  document.getElementById("liveScoreChip").classList.add("hidden");
+
+  renderResults();
+  renderQuestions();
+  renderNavigator();
+  updateProgressChip();
+  window.scrollTo({top:0, behavior:"smooth"});
+
+  if(isTimeout){
+    openModal("Hết giờ làm bài", `Hệ thống đã tự nộp bài. Điểm của bạn: ${fmtScore(sc.totalScore)} / ${fmtScore(sc.maxScore)}.`, [
+      {label:"Xem kết quả", cls:"btn-primary", onClick:closeModal}
+    ]);
+  }
+}
+
+function renderResults(){
+  const sc = calculateScores();
+  const color = pctColorHex(sc.pct);
+  const weak = Object.entries(sc.topicStats).filter(([,v]) => v.earned/v.max < 0.7).map(([k]) => TOPICS[k].name);
+  const modeLabel = appState.mode === "outline" ? "Ôn đề cương (58+12)" : "Đề chuẩn (12+4)";
+  const el = document.getElementById("resultSummary");
+  el.classList.remove("hidden");
+  el.innerHTML = `
+    <div class="result-box">
+      <div class="score-circle" style="border-color:${color}">
+        <div class="big" style="color:${color}">${fmtScore(sc.totalScore)}</div>
+        <div class="sub">/ ${fmtScore(sc.maxScore)} điểm</div>
+      </div>
+      <div>
+        <h2 style="margin:0;font-size:1.22rem">${appState.isReviewFromHistory ? "Xem lại bài đã làm" : "Kết quả bài làm"}</h2>
+        <div style="font-size:.85rem;color:var(--text-soft);margin-top:2px">${escapeHtml(displayIdentity(appState.studentName, appState.studentClass))} · ${modeLabel} · #${escapeHtml(appState.examId)}</div>
+        <div class="result-stats">
+          <span>P.I: <strong>${sc.p1Correct}/${appState.mcqList.length}</strong> câu (${fmtScore(sc.p1Score)}đ)</span>
+          <span>P.II: <strong>${sc.tfCorrectItems}/${appState.tfList.length*4}</strong> ý (${fmtScore(sc.p2Score)}đ)</span>
+          <span>Đạt: <strong>${sc.pct}%</strong></span>
+          <span>Thời gian: <strong>${formatClock(appState.elapsedSec)}</strong></span>
+        </div>
+        ${weak.length ? `<div class="review-tip" style="margin:0 0 13px">Nên ôn thêm: <strong>${weak.join(", ")}</strong></div>` : ""}
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="startNewExam()">Làm mới</button>
+          <button class="btn btn-outline btn-sm" onclick="retakeSameExam()">Làm lại đề này</button>
+          <button class="btn btn-outline btn-sm" onclick="openHistoryPage()">Lịch sử</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function retakeSameExam(){
+  stopTimer();
+  appState.submitted = false;
+  appState.isReviewFromHistory = false;
+  appState.mcqAns = {};
+  appState.tfAns = {};
+  appState.flags = {};
+  appState.reviewFilter = "all";
+  appState.elapsedSec = 0;
+  appState.remainingSec = appState.mode === "exam" ? EXAM_MINUTES * 60 : 0;
+  openExamScreen();
+  startTimer();
+}
+
+/* =========================================================================
+   8. LỊCH SỬ LÀM BÀI
+   ========================================================================= */
+function openHistoryPage(){ stopTimer(); renderHistoryPage(); showView("history"); }
+function normPct(h){
+  if(typeof h.pct === "number") return h.pct;
+  const max = h.maxScore || 7;
+  return max ? Math.round((h.totalScore / max) * 100) : 0;
+}
+function computeTopicStats(rec){
+  if(rec.topicStats) return rec.topicStats;
+  const mcqMap = Object.fromEntries(BANK_MCQ.map(q => [q.id, q]));
+  const tfMap = Object.fromEntries(BANK_TF.map(q => [q.id, q]));
+  const st = {};
+  const add = (t, e, m) => { if(!st[t]) st[t] = {earned:0, max:0}; st[t].earned += e; st[t].max += m; };
+  (rec.mcqSnapshot || []).forEach((s, i) => {
+    const base = mcqMap[s.id]; if(!base) return;
+    add(base.topic, (rec.mcqAns && rec.mcqAns[i] === s.correctDisplayIdx) ? 0.25 : 0, 0.25);
+  });
+  (rec.tfSnapshot || []).forEach((id, i) => {
+    const tf = tfMap[id]; if(!tf) return;
+    const a = (rec.tfAns && rec.tfAns[i]) || {};
+    let c = 0; tf.items.forEach((it, ii) => { if(a[ii] === it.ans) c++; });
+    add(tf.topic, calcTfPoints(c), 1.0);
+  });
+  return st;
+}
+
+function renderHistoryPage(){
+  const hist = getHistory();
+  const has = hist.length > 0;
+  document.getElementById("btnExportCsv").disabled = !has;
+  document.getElementById("btnClearHistFull").disabled = !has;
+  document.getElementById("histChartsWrap").classList.toggle("hidden", !has);
+  document.getElementById("histToolbar").classList.toggle("hidden", !has);
+
+  const avgPct = has ? Math.round(hist.reduce((s,h) => s + normPct(h), 0) / hist.length) : 0;
+  const bestPct = has ? Math.max(...hist.map(h => normPct(h))) : 0;
+  const totalSec = hist.reduce((s,h) => s + (h.elapsedSec || 0), 0);
+  const avgSec = has ? Math.round(totalSec / hist.length) : 0;
+
+  document.getElementById("histKpis").innerHTML = `
+    <div class="hist-kpi"><div class="lbl">Số bài đã làm</div><div class="val">${hist.length}</div><div class="sub">${hist.filter(x => x.mode==="outline").length} lần ôn đề cương</div></div>
+    <div class="hist-kpi"><div class="lbl">Tỉ lệ đúng TB</div><div class="val">${avgPct}%</div><div class="sub">Quy đổi: ${fmtScore(avgPct * 0.07)} / 7</div></div>
+    <div class="hist-kpi"><div class="lbl">Cao nhất</div><div class="val" style="color:var(--success)">${bestPct}%</div><div class="sub">Kỷ lục cá nhân</div></div>
+    <div class="hist-kpi"><div class="lbl">Thời gian TB</div><div class="val">${has ? formatClock(avgSec) : "00:00"}</div><div class="sub">Tổng: ${formatClock(totalSec)}</div></div>`;
+
+  if(has){
+    const recent = hist.slice(-12);
+    document.getElementById("histProgressChart").innerHTML = recent.map(h => {
+      const p = Math.max(5, normPct(h));
+      const d = (h.dateStr || "").split(" ")[0].slice(0,5);
+      return `<div class="pbar-col" title="#${escapeHtml(h.examId)} · ${h.dateStr} · ${fmtScore(h.totalScore)}/${fmtScore(h.maxScore||7)} (${p}%)">
+        <span class="pbar-val">${p}%</span>
+        <div class="pbar-stick" style="height:${p * 0.78}%;background:${pctColorHex(p)}" onclick="reviewHistoryById('${h.recId}')"></div>
+        <span class="pbar-lbl">${d || "#"+h.examId}</span>
+      </div>`;
+    }).join("");
+
+    const agg = {};
+    hist.forEach(rec => {
+      Object.entries(computeTopicStats(rec)).forEach(([k, v]) => {
+        if(!agg[k]) agg[k] = {earned:0, max:0};
+        agg[k].earned += v.earned; agg[k].max += v.max;
+      });
+    });
+    document.getElementById("histTopicStats").innerHTML = Object.keys(TOPICS).map(k => {
+      const v = agg[k]; if(!v || !v.max) return "";
+      const p = Math.round((v.earned / v.max) * 100);
+      return `<div class="bar-row">
+        <div class="bar-head"><span>${TOPICS[k].name}</span><span>${p}%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${TOPICS[k].color}"></div></div>
+      </div>`;
+    }).join("");
+  }
+  renderHistoryListOnly();
+}
+
+function renderHistoryListOnly(){
+  const hist = getHistory();
+  const q = (document.getElementById("histSearch").value || "").trim().toLowerCase();
+  const modeF = document.getElementById("histModeFilter").value;
+  const sortF = document.getElementById("histSort").value;
+
+  let list = hist.filter(h => {
+    const hm = h.mode === "outline" ? "outline" : "exam";
+    if(modeF !== "all" && hm !== modeF) return false;
+    if(q && !`${h.studentName||""} ${h.studentClass||""} #${h.examId||""}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if(sortF === "newest") list.reverse();
+  else if(sortF === "highest") list.sort((a,b) => normPct(b) - normPct(a));
+  else if(sortF === "lowest") list.sort((a,b) => normPct(a) - normPct(b));
+
+  const tableWrap = document.getElementById("histTableWrap");
+  const tbody = document.getElementById("histTableBody");
+  const mobile = document.getElementById("histMobileCards");
+  const empty = document.getElementById("histEmptyState");
+  document.getElementById("histFilterSummary").textContent = hist.length ? `${list.length}/${hist.length} bài` : "";
+
+  if(!hist.length){
+    tableWrap.classList.add("hidden"); mobile.innerHTML = "";
+    empty.classList.remove("hidden"); empty.textContent = "Chưa có bài làm nào.";
+    return;
+  }
+  if(!list.length){
+    tableWrap.classList.add("hidden"); mobile.innerHTML = "";
+    empty.classList.remove("hidden"); empty.textContent = "Không tìm thấy kết quả phù hợp.";
+    return;
+  }
+
+  empty.classList.add("hidden");
+  tableWrap.classList.remove("hidden");
+
+  tbody.innerHTML = list.map((h, i) => {
+    const p = normPct(h), max = h.maxScore || 7;
+    const mLbl = h.mode === "outline" ? "Đề cương" : "Đề chuẩn";
+    return `<tr>
+      <td style="color:var(--text-soft)">${i+1}</td>
+      <td>
+        <strong>${escapeHtml(h.studentName || "Học sinh")}</strong>${h.studentClass ? ` <span style="color:var(--text-soft)">· ${escapeHtml(h.studentClass)}</span>` : ""}
+        <div style="font-size:.74rem;color:var(--text-soft)">#${escapeHtml(h.examId)}</div>
+      </td>
+      <td><span class="badge ${h.mode==="outline"?"badge-outline":""}">${mLbl}</span></td>
+      <td style="color:var(--text-muted);white-space:nowrap">${escapeHtml(h.dateStr || "")}</td>
+      <td style="font-family:var(--mono);color:var(--text-muted)">${formatClock(h.elapsedSec || 0)}</td>
+      <td><span class="score-pill ${pctBadgeCls(p)}">${fmtScore(h.totalScore)}/${fmtScore(max)} (${p}%)</span></td>
+      <td>
+        <div class="td-actions">
+          <button class="btn btn-outline btn-xs" onclick="reviewHistoryById('${h.recId}')">Xem</button>
+          <button class="btn btn-outline btn-xs" onclick="retakeHistoryById('${h.recId}')">Làm lại</button>
+          <button class="btn btn-ghost btn-xs" style="color:var(--danger)" onclick="confirmDeleteOne('${h.recId}','${escapeHtml(h.examId)}')">✕</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join("");
+
+  mobile.innerHTML = list.map(h => {
+    const p = normPct(h), max = h.maxScore || 7;
+    const mLbl = h.mode === "outline" ? "Ôn đề cương" : "Đề chuẩn";
+    return `<div class="hm-card">
+      <div class="hm-top">
+        <div>
+          <div style="font-weight:700">${escapeHtml(displayIdentity(h.studentName, h.studentClass))}</div>
+          <div style="font-size:.76rem;color:var(--text-soft)">${mLbl} · #${escapeHtml(h.examId)} · ${escapeHtml(h.dateStr || "")}</div>
+        </div>
+        <span class="score-pill ${pctBadgeCls(p)}">${fmtScore(h.totalScore)}/${fmtScore(max)}</span>
+      </div>
+      <div class="hm-stats">
+        <span>Đạt: <strong>${p}%</strong></span>
+        <span>${formatClock(h.elapsedSec || 0)}</span>
+      </div>
+      <div class="hm-actions">
+        <button class="btn btn-primary btn-xs" onclick="reviewHistoryById('${h.recId}')">Xem lại</button>
+        <button class="btn btn-outline btn-xs" onclick="retakeHistoryById('${h.recId}')">Làm lại</button>
+        <button class="btn btn-ghost btn-xs" style="color:var(--danger)" onclick="confirmDeleteOne('${h.recId}','${escapeHtml(h.examId)}')">Xóa</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function rebuildFromRec(rec){
+  const mcqMap = Object.fromEntries(BANK_MCQ.map(q => [q.id, q]));
+  const tfMap = Object.fromEntries(BANK_TF.map(q => [q.id, q]));
+  return {
+    mcqList: (rec.mcqSnapshot || []).map(s => mcqMap[s.id] ? { ...mcqMap[s.id], displayOpts: s.displayOpts, correctDisplayIdx: s.correctDisplayIdx } : null).filter(Boolean),
+    tfList: (rec.tfSnapshot || []).map(id => tfMap[id]).filter(Boolean)
+  };
+}
+
+function reviewHistoryById(recId){
+  const rec = getHistory().find(h => h.recId === recId); if(!rec) return;
+  stopTimer();
+  const r = rebuildFromRec(rec);
+  appState = {
+    ...appState,
+    examId: rec.examId, mode: rec.mode === "outline" ? "outline" : "exam",
+    feedback: rec.feedback || "end",
+    studentName: rec.studentName, studentClass: rec.studentClass || "",
+    elapsedSec: rec.elapsedSec || 0, mcqList: r.mcqList, tfList: r.tfList,
+    mcqAns: rec.mcqAns || {}, tfAns: rec.tfAns || {}, flags: rec.flags || {},
+    submitted: true, isReviewFromHistory: true, reviewFilter: "all"
+  };
+  openExamScreen();
+  renderResults();
+}
+
+function retakeHistoryById(recId){
+  const rec = getHistory().find(h => h.recId === recId); if(!rec) return;
+  stopTimer();
+  const r = rebuildFromRec(rec);
+  const mode = rec.mode === "outline" ? "outline" : "exam";
+  appState = {
+    ...appState,
+    examId: rec.examId, mode,
+    feedback: rec.feedback || homeConfig.feedback,
+    studentName: rec.studentName, studentClass: rec.studentClass || "",
+    elapsedSec: 0, remainingSec: mode === "exam" ? EXAM_MINUTES * 60 : 0,
+    mcqList: r.mcqList, tfList: r.tfList,
+    mcqAns: {}, tfAns: {}, flags: {}, submitted: false, isReviewFromHistory: false, reviewFilter: "all"
+  };
+  openExamScreen();
+  startTimer();
+}
+
+function confirmDeleteOne(recId, examId){
+  openModal("Xóa bài thi?", `Xóa bài #${examId} khỏi lịch sử?`, [
+    {label:"Hủy", cls:"btn-outline", onClick:closeModal},
+    {label:"Xóa", cls:"btn-danger", onClick:() => {
+      safeWriteLS(LS_HISTORY, getHistory().filter(h => h.recId !== recId));
+      closeModal(); renderHistoryPage(); renderHome();
+    }}
+  ]);
+}
+
+function confirmClearHistory(){
+  openModal("Xóa toàn bộ lịch sử?", "Tất cả bài đã lưu sẽ bị xóa và bộ đếm câu đã luyện sẽ đặt lại.", [
+    {label:"Hủy", cls:"btn-outline", onClick:closeModal},
+    {label:"Xóa tất cả", cls:"btn-danger", onClick:() => {
+      safeWriteLS(LS_HISTORY, []); safeWriteLS(LS_USED_MCQ, []); safeWriteLS(LS_USED_TF, []);
+      closeModal(); renderHistoryPage(); renderHome();
+    }}
+  ]);
+}
+
+function exportHistoryCSV(){
+  const hist = getHistory(); if(!hist.length) return;
+  const header = ["STT","Họ và tên","Lớp","Chế độ","Mã đề","Ngày giờ","Thời gian","Điểm","Điểm tối đa","Tỉ lệ (%)"];
+  const rows = hist.map((h, i) => [
+    i+1, h.studentName || "Học sinh", h.studentClass || "",
+    h.mode === "outline" ? "Ôn đề cương" : "Đề chuẩn", `#${h.examId}`,
+    h.dateStr || "", formatClock(h.elapsedSec || 0),
+    h.totalScore, h.maxScore || 7, normPct(h)
+  ]);
+  const esc = v => `"${String(v).replace(/"/g,'""')}"`;
+  const csv = "\uFEFF" + [header, ...rows].map(r => r.map(esc).join(",")).join("\r\n");
+  const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "LichSu_TinHoc10_CKI.csv";
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+
+/* =========================================================================
+   9. MODAL & KHỞI TẠO
+   ========================================================================= */
+function openModal(title, body, actions){
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").textContent = body;
+  const el = document.getElementById("modalActions");
+  el.innerHTML = "";
+  actions.forEach(a => {
+    const b = document.createElement("button");
+    b.className = `btn ${a.cls} btn-sm`; b.textContent = a.label; b.onclick = a.onClick;
+    el.appendChild(b);
+  });
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+function closeModal(){ document.getElementById("modalBackdrop").classList.add("hidden"); }
+
+function confirmGoHome(){
+  if(appState.submitted){ goHomeImmediate(); return; }
+  openModal("Rời bài làm?", "Bài hiện tại chưa lưu vào lịch sử. Bạn chắc chắn muốn về trang chủ?", [
+    {label:"Ở lại", cls:"btn-outline", onClick:closeModal},
+    {label:"Về trang chủ", cls:"btn-danger", onClick:() => { closeModal(); goHomeImmediate(); }}
+  ]);
+}
+function goHomeImmediate(){ stopTimer(); renderHome(); showView("home"); }
+
+document.getElementById("modalBackdrop").addEventListener("click", e => {
+  if(e.target.id === "modalBackdrop") closeModal();
+});
+
+renderHome();
+</script>
+</body>
+</html>
